@@ -1,5 +1,20 @@
 export const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://eventuna.com/api";
 
+export const getLanguage = () => {
+  if (typeof window !== "undefined") {
+    const lang = localStorage.getItem("eventuna_lang");
+    return lang === "ar" ? "ar" : "en";
+  }
+  return "en";
+};
+
+export const withLangQuery = (url, method = "GET") => {
+  if (String(method).toUpperCase() !== "GET") return url;
+  if (getLanguage() !== "ar") return url;
+  if (/[?&](lang|language|locale)=/i.test(url)) return url;
+  return url.includes("?") ? `${url}&lang=ar` : `${url}?lang=ar`;
+};
+
 export const getToken = () => {
   if (typeof window !== "undefined") {
     return localStorage.getItem("merchant_token") || "";
@@ -125,7 +140,9 @@ export const apiRequest = async (endpoint, options = {}) => {
       },
     };
 
-    const requestUrl = /^https?:\/\//i.test(endpoint) ? endpoint : `${BASE_URL}${endpoint}`;
+    const method = String(options.method || "GET").toUpperCase();
+    const rawUrl = /^https?:\/\//i.test(endpoint) ? endpoint : `${BASE_URL}${endpoint}`;
+    const requestUrl = withLangQuery(rawUrl, method);
     const response = await requestWithRetry(requestUrl, config);
     const data = await response.json();
 

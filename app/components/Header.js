@@ -5,10 +5,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { FaBell } from "react-icons/fa6";
 import { authService } from "../services/authService";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
+  const { lang, toggleLang, t } = useLanguage();
   const [offcanvasOpen, setOffcanvasOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userInfo, setUserInfo] = useState(null);
@@ -111,7 +113,7 @@ export default function Header() {
                       href="/"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      Home
+                      {t("nav.home")}
                     </Link>
                   </li>
                   <li className="nav-item">
@@ -120,7 +122,7 @@ export default function Header() {
                       href="/all-events"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      Upcoming
+                      {t("nav.upcoming")}
                     </Link>
                   </li>
                   <li className="nav-item">
@@ -129,8 +131,26 @@ export default function Header() {
                       href="/reservation-list"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      Reservations
+                      {t("nav.reservations")}
                     </Link>
+                  </li>
+                  <li className="nav-item d-lg-none mt-2 pt-2 border-top">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        toggleLang();
+                        setOffcanvasOpen(false);
+                      }}
+                      className="nav-link btn btn-link text-start w-100 d-flex align-items-center justify-content-between text-decoration-none"
+                    >
+                      <span>
+                        <i className="fa-solid fa-globe me-2 text-primary"></i>
+                        {lang === "ar" ? "Language: العربية" : "Language: English"}
+                      </span>
+                      <span className="badge rounded-pill bg-primary-subtle text-primary px-2 py-1" style={{ fontSize: "11px" }}>
+                        {lang === "ar" ? "EN" : "عربي"}
+                      </span>
+                    </button>
                   </li>
                 </ul>
               </div>
@@ -177,7 +197,19 @@ export default function Header() {
             )}
 
             <div className="right-header order-2">
-              <ul className="align-self-stretch d-flex align-items-center m-0">
+              <ul className="align-self-stretch d-flex align-items-center m-0 list-unstyled" style={{ gap: "8px" }}>
+                <li className="d-none d-lg-block">
+                  <button
+                    type="button"
+                    onClick={toggleLang}
+                    className="btn btn-sm btn-light border rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center"
+                    style={{ fontSize: "12.5px", borderColor: "#cbd5e1", color: "#1e293b", gap: "5px", height: "38px" }}
+                    title={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
+                  >
+                    <i className="fa-solid fa-globe text-primary" style={{ fontSize: "12px" }}></i>
+                    <span>{lang === "ar" ? "EN" : "عربي"}</span>
+                  </button>
+                </li>
                 {isLoggedIn ? (
                   <li className="d-flex align-items-center gap-2">
                     <Link
@@ -239,7 +271,7 @@ export default function Header() {
                     </Link>
                     <Link href="/vendor-profile" className="create-btn btn-hover">
                       <i className="fa-solid fa-user me-1"></i>
-                      <span>Profile</span>
+                      <span>{t("nav.profile")}</span>
                     </Link>
                     <button
                       onClick={handleLogout}
@@ -247,14 +279,14 @@ export default function Header() {
                       style={{ cursor: "pointer" }}
                     >
                       <i className="fa-solid fa-right-from-bracket me-1"></i>
-                      <span>Logout</span>
+                      <span>{t("nav.logout")}</span>
                     </button>
                   </li>
                 ) : (
                   <li>
                     <Link href="/login" className="create-btn btn-hover">
                       <i className="fa-solid fa-user me-1"></i>
-                      <span>Login</span>
+                      <span>{t("nav.login")}</span>
                     </Link>
                   </li>
                 )}

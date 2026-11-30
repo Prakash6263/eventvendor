@@ -5,10 +5,12 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Swal from "sweetalert2";
 import { authService } from "../services/authService";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function VendorSidebar() {
   const pathname = usePathname();
   const router = useRouter();
+  const { t } = useLanguage();
   const [profile, setProfile] = useState(null);
   const [imageError, setImageError] = useState(false);
   const [pendingCount, setPendingCount] = useState(0);
@@ -118,13 +120,13 @@ export default function VendorSidebar() {
   };
 
   const navItems = [
-    { href: "/", label: "Dashboard", icon: "fa-solid fa-gauge" },
-    { href: "/vendor-profile", label: "Profile", icon: "fa-solid fa-user" },
-    { href: "/services", label: "My Services", icon: "fa-solid fa-bell-concierge" },
-    { href: "/all-events", label: "All Events", icon: "fa-solid fa-layer-group" },
-    { href: "/reservation-list", label: "Reservation list", icon: "fa-solid fa-calendar-check" },
-    { href: "/notifications", label: "Notifications", icon: "fa-solid fa-bell" },
-    { href: "/change-password", label: "Change Password", icon: "fa-solid fa-key" },
+    { href: "/", label: t("side.dashboard"), icon: "fa-solid fa-gauge" },
+    { href: "/vendor-profile", label: t("side.profile"), icon: "fa-solid fa-user" },
+    { href: "/services", label: t("side.services"), icon: "fa-solid fa-bell-concierge" },
+    { href: "/all-events", label: t("side.allEvents"), icon: "fa-solid fa-layer-group" },
+    { href: "/reservation-list", label: t("side.reservationList"), icon: "fa-solid fa-calendar-check" },
+    { href: "/notifications", label: t("side.notifications"), icon: "fa-solid fa-bell" },
+    { href: "/change-password", label: t("side.changePassword"), icon: "fa-solid fa-key" },
   ];
 
   return (

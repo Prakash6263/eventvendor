@@ -1,4 +1,5 @@
 import MerchantAuthProvider from "./components/MerchantAuthProvider";
+import { LanguageProvider } from "./context/LanguageContext";
 import LegacyScripts from "./components/LegacyScripts";
 import "./globals.css";
 
@@ -26,7 +27,9 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
       </head>
       <body className="d-flex flex-column min-vh-100">
-        <MerchantAuthProvider>{children}</MerchantAuthProvider>
+        <MerchantAuthProvider>
+          <LanguageProvider>{children}</LanguageProvider>
+        </MerchantAuthProvider>
         <LegacyScripts />
       </body>
     </html>

@@ -18,37 +18,35 @@
 
 .wizardCard {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: 310px minmax(0, 1fr);
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 24px;
-  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.08), 0 0 1px 1px rgba(15, 23, 42, 0.03);
+  border: 1px solid #e9eaf0;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(23, 25, 37, 0.05);
   position: relative;
-  overflow: hidden;
-  height: 100%;
-  max-height: calc(100vh - 116px);
+  overflow: visible;
+  margin-top: 12px;
 }
 
 /* ==========================================================================
-   Sidebar: Luxury Dark Slate & Indigo Gradient
+   Sidebar: Clean Light Eventuna Web Template Sidebar
    ========================================================================== */
 .stepSidebar {
-  height: 100%;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  padding: 38px 28px;
-  color: #ffffff;
-  background:
-    radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.18), transparent 35%),
-    linear-gradient(180deg, #090e1f 0%, #0f1938 55%, #131f47 100%);
-  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 32px 24px;
+  color: #171925;
+  background: #f7f8fc;
+  border-right: 1px solid #e9eaf0;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
 }
 
 .sidebarSticky {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  position: sticky;
+  top: 100px;
 }
 
 .sidebarBadge {
@@ -58,39 +56,39 @@
   align-self: flex-start;
   padding: 5px 12px;
   border-radius: 9999px;
-  background: rgba(99, 102, 241, 0.16);
-  border: 1px solid rgba(99, 102, 241, 0.32);
-  color: #a5b4fc;
+  background: #f0efff;
+  border: 1px solid #dce2fa;
+  color: #3e56f0;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 .sidebarHeading {
-  margin: 18px 0 24px;
+  margin: 16px 0 22px;
 }
 
 .sidebarHeading h1 {
   margin: 0 0 8px;
-  color: #ffffff;
-  font-size: 22px;
-  font-weight: 700;
+  color: #171925;
+  font-size: 21px;
+  font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
 
 .sidebarHeading p {
   margin: 0;
-  color: #94a3b8;
+  color: #5d6270;
   font-size: 13px;
   line-height: 1.5;
 }
 
 .sidebarProgressWrap {
-  margin-bottom: 28px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e9eaf0;
 }
 
 .sidebarProgressMeta {
@@ -100,20 +98,20 @@
   margin-bottom: 8px;
   font-size: 12px;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #5d6270;
 }
 
 .sidebarProgressBar {
   height: 6px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: #e2e8f0;
   overflow: hidden;
 }
 
 .sidebarProgressFill {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #6366f1, #10b981);
+  background: #3e56f0;
   transition: width 0.3s ease;
 }
 
@@ -122,17 +120,17 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   list-style: none;
 }
 
 .stepItem {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   padding: 12px 14px;
-  border-radius: 14px;
-  color: #94a3b8;
+  border-radius: 12px;
+  color: #5d6270;
   background: transparent;
   border: 1px solid transparent;
   transition: all 0.2s ease;
@@ -140,20 +138,20 @@
 }
 
 .stepItem:hover {
-  background: rgba(255, 255, 255, 0.04);
-  color: #e2e8f0;
+  background: #ffffff;
+  color: #171925;
 }
 
 .stepIcon {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #94a3b8;
+  background: #ffffff;
+  border: 1px solid #e9eaf0;
+  color: #5d6270;
   font-size: 13px;
   font-weight: 700;
   transition: all 0.2s ease;
@@ -168,52 +166,52 @@
 .stepTitle {
   font-size: 13.5px;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #171925;
   line-height: 1.3;
 }
 
 .stepSubtitle {
   font-size: 11.5px;
-  color: #64748b;
+  color: #5d6270;
   margin-top: 2px;
 }
 
 .stepActive {
-  background: rgba(99, 102, 241, 0.12);
-  border-color: rgba(99, 102, 241, 0.3);
-  color: #ffffff;
+  background: #ffffff;
+  border-color: #dce2fa;
+  box-shadow: 0 4px 12px rgba(62, 86, 240, 0.08);
+  color: #171925;
 }
 
 .stepActive .stepIcon {
-  background: #4f46e5;
-  border-color: #6366f1;
+  background: #3e56f0;
+  border-color: #3e56f0;
   color: #ffffff;
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 0 0 4px rgba(62, 86, 240, 0.14);
 }
 
 .stepActive .stepTitle {
-  color: #ffffff;
+  color: #171925;
   font-weight: 700;
 }
 
 .stepActive .stepSubtitle {
-  color: #a5b4fc;
+  color: #3e56f0;
 }
 
 .stepDone .stepIcon {
-  background: #10b981;
-  border-color: #059669;
+  background: #16a34a;
+  border-color: #16a34a;
   color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
 }
 
 .stepDone .stepTitle {
-  color: #e2e8f0;
+  color: #171925;
 }
 
 .sidebarTrustBox {
-  margin-top: auto;
-  padding-top: 24px;
+  margin-top: 28px;
 }
 
 .sidebarTrustCard {
@@ -221,28 +219,28 @@
   align-items: flex-start;
   gap: 12px;
   padding: 14px 16px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e9eaf0;
 }
 
 .sidebarTrustIcon {
   font-size: 18px;
-  color: #38bdf8;
+  color: #3e56f0;
   margin-top: 1px;
 }
 
 .sidebarTrustText strong {
   display: block;
   font-size: 12px;
-  font-weight: 600;
-  color: #f1f5f9;
+  font-weight: 700;
+  color: #171925;
 }
 
 .sidebarTrustText p {
   margin: 3px 0 0;
   font-size: 11px;
-  color: #94a3b8;
+  color: #5d6270;
   line-height: 1.4;
 }
 
@@ -251,13 +249,12 @@
    ========================================================================== */
 .stepContent {
   min-width: 0;
-  height: 100%;
   display: flex;
   flex-direction: column;
-  padding: 40px 48px 36px;
+  padding: 36px 42px 36px;
   background: #ffffff;
-  /* Only the right side scrolls */
-  overflow-y: auto;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
 }
 
 .mobileProgress {
@@ -301,8 +298,8 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: 6px;
-  background: #eef2ff;
-  color: #4f46e5;
+  background: #f0efff;
+  color: #3e56f0;
   font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
@@ -312,9 +309,9 @@
 
 .contentTitle {
   margin: 0 0 6px;
-  color: #0f172a;
-  font-size: 26px;
-  font-weight: 700;
+  color: #171925;
+  font-size: 24px;
+  font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }

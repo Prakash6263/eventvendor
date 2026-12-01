@@ -37,7 +37,7 @@ export default function CountryCodePicker({ value, onChange, className, style })
   }, []);
 
   return (
-    <div className="position-relative" ref={dropdownRef} style={{ flexShrink: 0 }}>
+    <div className="position-relative" ref={dropdownRef} dir="ltr" style={{ flexShrink: 0 }}>
       <button
         type="button"
         aria-label="Select country code"
@@ -58,6 +58,7 @@ export default function CountryCodePicker({ value, onChange, className, style })
             alignItems: "center",
             gap: "6px",
             whiteSpace: "nowrap",
+            direction: "ltr",
           }
         }
       >

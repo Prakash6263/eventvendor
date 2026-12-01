@@ -7,9 +7,11 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { authService } from "../services/authService";
 import CountryCodePicker from "../components/CountryCodePicker";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function SignupPage() {
   const router = useRouter();
+  const { isArabic } = useLanguage();
   const [form, setForm] = useState({
     fullName: "",
     email: "",
@@ -25,6 +27,60 @@ export default function SignupPage() {
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
+  const copy = isArabic
+    ? {
+        title: "إنشاء حساب",
+        subtitle: "أنشئ حساب عملك لإدارة الفعاليات والحجوزات.",
+        fullNameLabel: "الاسم الكامل*",
+        fullNamePlaceholder: "أدخل اسمك الكامل",
+        emailLabel: "البريد الإلكتروني*",
+        emailPlaceholder: "أدخل بريد العمل الإلكتروني",
+        phoneLabel: "رقم الهاتف*",
+        phonePlaceholder: "أدخل رقم الهاتف",
+        passwordLabel: "كلمة المرور*",
+        passwordPlaceholder: "6 أحرف على الأقل",
+        confirmPasswordLabel: "تأكيد كلمة المرور*",
+        confirmPasswordPlaceholder: "أعد إدخال كلمة المرور",
+        submit: "إنشاء حساب",
+        submitting: "جاري إنشاء الحساب...",
+        alreadyHave: "لديك حساب بالفعل؟",
+        signIn: "تسجيل الدخول",
+        errFullName: "يرجى إدخال الاسم الكامل.",
+        errEmail: "يرجى إدخال البريد الإلكتروني.",
+        errMobile: "يرجى إدخال رقم الهاتف.",
+        errPassLen: "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.",
+        errPassMatch: "كلمتا المرور غير متطابقتين.",
+        errFail: "فشل التسجيل. يرجى المحاولة مرة أخرى.",
+        errUnable: "تعذر إنشاء الحساب. يرجى المحاولة مرة أخرى.",
+        otpSent: "تم إرسال رمز التحقق إلى هاتفك بنجاح.",
+      }
+    : {
+        title: "Sign Up",
+        subtitle: "Create your business account to manage events & reservations.",
+        fullNameLabel: "Full Name*",
+        fullNamePlaceholder: "Enter your full name",
+        emailLabel: "Your Email*",
+        emailPlaceholder: "Enter your business email",
+        phoneLabel: "Phone Number*",
+        phonePlaceholder: "Enter phone number",
+        passwordLabel: "Password*",
+        passwordPlaceholder: "Min 6 characters",
+        confirmPasswordLabel: "Confirm Password*",
+        confirmPasswordPlaceholder: "Re-enter password",
+        submit: "Sign Up",
+        submitting: "Creating Account...",
+        alreadyHave: "Already have an account?",
+        signIn: "Sign In",
+        errFullName: "Please enter your full name.",
+        errEmail: "Please enter your email address.",
+        errMobile: "Please enter your phone number.",
+        errPassLen: "Password must be at least 6 characters.",
+        errPassMatch: "Passwords do not match.",
+        errFail: "Registration failed. Please try again.",
+        errUnable: "Unable to create the account. Please try again.",
+        otpSent: "OTP sent to mobile successfully.",
+      };
+
   const updateField = (field, value) => {
     setForm((current) => ({ ...current, [field]: value }));
   };
@@ -35,27 +91,27 @@ export default function SignupPage() {
     setSuccessMsg("");
 
     if (!form.fullName.trim()) {
-      setErrorMsg("Please enter your full name.");
+      setErrorMsg(copy.errFullName);
       return;
     }
 
     if (!form.email.trim()) {
-      setErrorMsg("Please enter your email address.");
+      setErrorMsg(copy.errEmail);
       return;
     }
 
     if (!form.mobile.trim()) {
-      setErrorMsg("Please enter your phone number.");
+      setErrorMsg(copy.errMobile);
       return;
     }
 
     if (form.password.length < 6) {
-      setErrorMsg("Password must be at least 6 characters.");
+      setErrorMsg(copy.errPassLen);
       return;
     }
 
     if (form.password !== form.confirmPassword) {
-      setErrorMsg("Passwords do not match.");
+      setErrorMsg(copy.errPassMatch);
       return;
     }
 
@@ -77,7 +133,7 @@ export default function SignupPage() {
       const response = await authService.signup(payload);
 
       if (response?.status) {
-        setSuccessMsg(response.message || "OTP sent to mobile successfully.");
+        setSuccessMsg(response.message || copy.otpSent);
         const userId =
           response.userId ||
           response.merchantId ||
@@ -97,10 +153,10 @@ export default function SignupPage() {
           );
         }, 600);
       } else {
-        setErrorMsg(response?.message || "Registration failed. Please try again.");
+        setErrorMsg(response?.message || copy.errFail);
       }
     } catch (err) {
-      setErrorMsg(err?.message || "Unable to create the account. Please try again.");
+      setErrorMsg(err?.message || copy.errUnable);
     } finally {
       setLoading(false);
     }
@@ -109,10 +165,13 @@ export default function SignupPage() {
   return (
     <>
       <Header />
-      <div className="form-wrapper d-flex flex-column min-vh-100" style={{ backgroundColor: "#F5F7F9" }}>
+      <div
+        className="form-wrapper d-flex flex-column min-vh-100"
+        style={{ backgroundColor: "#F5F7F9" }}
+      >
         <div
           className="app-form-content flex-grow-1 d-flex align-items-center justify-content-center px-3"
-          style={{ paddingTop: "110px", paddingBottom: "60px" }}
+          style={{ paddingTop: "132px", paddingBottom: "64px" }}
         >
           <div
             className="registration border p-4 p-md-5 rounded-4 bg-white shadow-lg position-relative"
@@ -121,22 +180,28 @@ export default function SignupPage() {
             <form onSubmit={handleSignup} noValidate>
               <div className="text-center mb-4">
                 <h2 className="fw-bold mb-1" style={{ color: "#171925", fontSize: "28px" }}>
-                  Sign Up
+                  {copy.title}
                 </h2>
                 <p className="mb-0" style={{ color: "#5d6270", fontSize: "14px" }}>
-                  Create your business account to manage events & reservations.
+                  {copy.subtitle}
                 </p>
               </div>
 
               {errorMsg && (
-                <div className="alert alert-danger py-2 fs-6 rounded-3 mb-3 d-flex align-items-center gap-2" role="alert">
+                <div
+                  className="alert alert-danger py-2 fs-6 rounded-3 mb-3 d-flex align-items-center gap-2"
+                  role="alert"
+                >
                   <i className="fa-solid fa-circle-exclamation"></i>
                   <span>{errorMsg}</span>
                 </div>
               )}
 
               {successMsg && (
-                <div className="alert alert-success py-2 fs-6 rounded-3 mb-3 d-flex align-items-center gap-2" role="alert">
+                <div
+                  className="alert alert-success py-2 fs-6 rounded-3 mb-3 d-flex align-items-center gap-2"
+                  role="alert"
+                >
                   <i className="fa-solid fa-circle-check"></i>
                   <span>{successMsg}</span>
                 </div>
@@ -146,11 +211,11 @@ export default function SignupPage() {
                 {/* Full Name */}
                 <div className="col-12">
                   <div className="form-group">
-                    <label className="form-label fw-semibold">Full Name*</label>
+                    <label className="form-label fw-semibold">{copy.fullNameLabel}</label>
                     <input
                       className="form-control h_50"
                       type="text"
-                      placeholder="Enter your full name"
+                      placeholder={copy.fullNamePlaceholder}
                       value={form.fullName}
                       onChange={(e) => updateField("fullName", e.target.value)}
                       required
@@ -161,11 +226,11 @@ export default function SignupPage() {
                 {/* Email Address */}
                 <div className="col-12">
                   <div className="form-group">
-                    <label className="form-label fw-semibold">Your Email*</label>
+                    <label className="form-label fw-semibold">{copy.emailLabel}</label>
                     <input
                       className="form-control h_50"
                       type="email"
-                      placeholder="Enter your business email"
+                      placeholder={copy.emailPlaceholder}
                       value={form.email}
                       onChange={(e) => updateField("email", e.target.value)}
                       required
@@ -173,11 +238,12 @@ export default function SignupPage() {
                   </div>
                 </div>
 
-                {/* Phone Number with Searchable Country Code */}
+                {/* Phone Number with Searchable Country Code (always LTR so +code stays intact) */}
                 <div className="col-12">
                   <div className="form-group">
-                    <label className="form-label fw-semibold">Phone Number*</label>
+                    <label className="form-label fw-semibold">{copy.phoneLabel}</label>
                     <div
+                      dir="ltr"
                       className="d-flex align-items-center bg-white"
                       style={{
                         height: "50px",
@@ -196,10 +262,18 @@ export default function SignupPage() {
                         className="border-0 bg-transparent flex-grow-1 h-100"
                         type="tel"
                         inputMode="numeric"
-                        placeholder="Enter phone number"
+                        placeholder={copy.phonePlaceholder}
                         value={form.mobile}
-                        onChange={(e) => updateField("mobile", e.target.value.replace(/[^0-9]/g, ""))}
-                        style={{ outline: "none", fontSize: "14px", color: "#171925", minWidth: 0 }}
+                        onChange={(e) =>
+                          updateField("mobile", e.target.value.replace(/[^0-9]/g, ""))
+                        }
+                        style={{
+                          outline: "none",
+                          fontSize: "14px",
+                          color: "#171925",
+                          minWidth: 0,
+                          textAlign: "left",
+                        }}
                         required
                       />
                     </div>
@@ -209,23 +283,43 @@ export default function SignupPage() {
                 {/* Password */}
                 <div className="col-md-6 col-12">
                   <div className="form-group">
-                    <label className="form-label fw-semibold">Password*</label>
-                    <div className="loc-group position-relative">
+                    <label className="form-label fw-semibold">{copy.passwordLabel}</label>
+                    <div
+                      className="d-flex align-items-center bg-white"
+                      style={{
+                        height: "50px",
+                        border: "1px solid #ced4da",
+                        borderRadius: "6px",
+                        padding: "0 12px",
+                        gap: "8px",
+                      }}
+                    >
                       <input
-                        className="form-control h_50 pe-5"
+                        className="border-0 bg-transparent flex-grow-1 h-100"
                         type={showPassword ? "text" : "password"}
-                        placeholder="Min 6 characters"
+                        placeholder={copy.passwordPlaceholder}
                         value={form.password}
                         onChange={(e) => updateField("password", e.target.value)}
+                        style={{ outline: "none", fontSize: "14px", color: "#171925", minWidth: 0 }}
                         required
                       />
-                      <span
-                        className="pass-show-eye position-absolute top-50 translate-middle-y me-3 end-0"
+                      <button
+                        type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
-                        style={{ zIndex: 10, cursor: "pointer" }}
+                        aria-label="Toggle password visibility"
+                        style={{
+                          border: "none",
+                          background: "transparent",
+                          color: "#64748b",
+                          cursor: "pointer",
+                          padding: "4px",
+                          flexShrink: 0,
+                          display: "inline-flex",
+                          alignItems: "center",
+                        }}
                       >
-                        <i className={`fas ${showPassword ? "fa-eye" : "fa-eye-slash"} text-muted`}></i>
-                      </span>
+                        <i className={`fas ${showPassword ? "fa-eye" : "fa-eye-slash"}`}></i>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -233,23 +327,43 @@ export default function SignupPage() {
                 {/* Confirm Password */}
                 <div className="col-md-6 col-12">
                   <div className="form-group">
-                    <label className="form-label fw-semibold">Confirm Password*</label>
-                    <div className="loc-group position-relative">
+                    <label className="form-label fw-semibold">{copy.confirmPasswordLabel}</label>
+                    <div
+                      className="d-flex align-items-center bg-white"
+                      style={{
+                        height: "50px",
+                        border: "1px solid #ced4da",
+                        borderRadius: "6px",
+                        padding: "0 12px",
+                        gap: "8px",
+                      }}
+                    >
                       <input
-                        className="form-control h_50 pe-5"
+                        className="border-0 bg-transparent flex-grow-1 h-100"
                         type={showConfirmPassword ? "text" : "password"}
-                        placeholder="Re-enter password"
+                        placeholder={copy.confirmPasswordPlaceholder}
                         value={form.confirmPassword}
                         onChange={(e) => updateField("confirmPassword", e.target.value)}
+                        style={{ outline: "none", fontSize: "14px", color: "#171925", minWidth: 0 }}
                         required
                       />
-                      <span
-                        className="pass-show-eye position-absolute top-50 translate-middle-y me-3 end-0"
+                      <button
+                        type="button"
                         onClick={() => setShowConfirmPassword((prev) => !prev)}
-                        style={{ zIndex: 10, cursor: "pointer" }}
+                        aria-label="Toggle confirm password visibility"
+                        style={{
+                          border: "none",
+                          background: "transparent",
+                          color: "#64748b",
+                          cursor: "pointer",
+                          padding: "4px",
+                          flexShrink: 0,
+                          display: "inline-flex",
+                          alignItems: "center",
+                        }}
                       >
-                        <i className={`fas ${showConfirmPassword ? "fa-eye" : "fa-eye-slash"} text-muted`}></i>
-                      </span>
+                        <i className={`fas ${showConfirmPassword ? "fa-eye" : "fa-eye-slash"}`}></i>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -257,19 +371,21 @@ export default function SignupPage() {
                 {/* Submit Button */}
                 <div className="col-12 mt-4">
                   <button
-                    className="main-btn btn-hover w-100 border-0 d-flex align-items-center justify-content-center"
+                    className="main-btn btn-hover w-100 border-0 d-flex align-items-center justify-content-center gap-2"
                     type="submit"
                     disabled={loading}
                     style={{ height: "50px", opacity: loading ? 0.7 : 1 }}
                   >
                     {loading ? (
-                      <span>
-                        <i className="fa-solid fa-spinner fa-spin me-2"></i> Creating Account...
-                      </span>
+                      <>
+                        <i className="fa-solid fa-spinner fa-spin"></i>
+                        <span>{copy.submitting}</span>
+                      </>
                     ) : (
-                      <span>
-                        Sign Up <i className="fas fa-user-plus ms-2"></i>
-                      </span>
+                      <>
+                        <i className="fas fa-user-plus"></i>
+                        <span>{copy.submit}</span>
+                      </>
                     )}
                   </button>
                 </div>
@@ -277,13 +393,13 @@ export default function SignupPage() {
             </form>
 
             <div className="text-center mt-4">
-              <span style={{ color: "#5d6270", fontSize: "14px" }}>Already have an account? </span>
+              <span style={{ color: "#5d6270", fontSize: "14px" }}>{copy.alreadyHave} </span>
               <Link
                 href="/login"
                 className="text-decoration-none fw-bold"
                 style={{ color: "#3e56f0", fontSize: "14px" }}
               >
-                Sign In
+                {copy.signIn}
               </Link>
             </div>
           </div>

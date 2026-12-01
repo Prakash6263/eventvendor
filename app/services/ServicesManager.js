@@ -630,7 +630,7 @@ export default function ServicesManager() {
               cuisineName: activeSvc.cuisineName || prev.cuisineName || "",
               menuUrl: activeSvc.menuUrl || prev.menuUrl || "",
               webUrl: activeSvc.webUrl || prev.webUrl || "",
-              phone: activeSvc.phone || prev.phone || (profileRes?.data?.mobile ? `${profileRes.data.countryCode || ""} ${profileRes.data.mobile}`.trim() : ""),
+              phone: activeSvc.phone || prev.phone || (profileRes?.data?.mobile ? (String(profileRes.data.mobile).trim().startsWith("+") ? String(profileRes.data.mobile).trim() : `${profileRes.data.countryCode || ""} ${profileRes.data.mobile}`.trim()) : ""),
               commercialPermitNumber: activeSvc.commercialPermitNumber || prev.commercialPermitNumber || "",
               vatNumber: activeSvc.vatNumber || profileRes?.data?.vatNumber || prev.vatNumber || "",
               onlineReservation: activeSvc.onlineReservation !== undefined ? Boolean(activeSvc.onlineReservation) : prev.onlineReservation,
@@ -772,13 +772,23 @@ export default function ServicesManager() {
     const meta = getServiceMeta(targetService);
     const catDefaults = getCategoryDefaults(targetService?.serviceName || meta.title);
 
+    const formatPhoneWithCode = (cc, ph) => {
+      const cleanPh = String(ph || "").trim();
+      const cleanCc = String(cc || "").trim();
+      if (!cleanPh) return "";
+      if (cleanPh.startsWith("+") || (cleanCc && cleanPh.startsWith(cleanCc.replace(/^\+/, "")))) {
+        return cleanPh.startsWith("+") ? cleanPh : `+${cleanPh}`;
+      }
+      return cleanCc ? `${cleanCc} ${cleanPh}` : cleanPh;
+    };
+
     // Profile Phone default
     const defaultPhone =
       (targetService?.phone && targetService.phone.trim()) ||
       (merchantProfile?.mobile
-        ? `${merchantProfile.countryCode || ""} ${merchantProfile.mobile}`.trim()
+        ? formatPhoneWithCode(merchantProfile.countryCode, merchantProfile.mobile)
         : authService.getUser()?.mobile
-        ? `${authService.getUser()?.countryCode || ""} ${authService.getUser()?.mobile}`.trim()
+        ? formatPhoneWithCode(authService.getUser()?.countryCode, authService.getUser()?.mobile)
         : "");
 
     // Local cached form data for this service (if previously entered)

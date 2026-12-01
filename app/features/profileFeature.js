@@ -252,8 +252,15 @@ export function initProfileFeature({ rootEl, reactRootRef, onProfileUpdate }) {
         emailField.readOnly = true;
       }
       if (phoneField) {
-        const ph = profile.mobile || profile.phoneNumber || "";
-        phoneField.value = ph ? `${profile.countryCode ? profile.countryCode + " " : ""}${ph}` : "";
+        const ph = String(profile.mobile || profile.phoneNumber || "").trim();
+        const cc = String(profile.countryCode || "").trim();
+        if (!ph) {
+          phoneField.value = "";
+        } else if (ph.startsWith("+") || (cc && ph.startsWith(cc.replace(/^\+/, "")))) {
+          phoneField.value = ph.startsWith("+") ? ph : `+${ph}`;
+        } else {
+          phoneField.value = cc ? `${cc} ${ph}` : ph;
+        }
         phoneField.readOnly = true;
       }
       if (dateField) {

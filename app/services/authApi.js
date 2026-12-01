@@ -228,7 +228,7 @@ const toMerchantProfileFormData = (payload) => {
 
 // Full merchant application/profile submission, including documents and banner.
 export const updateMerchantProfileApi = async (payload) => {
-  return await apiRequest("https://eventuna.com/api/merchant/update-profile", {
+  return await apiRequest("https://eventuna.com/api/merchant/update-merchant-getMerchantProfileFields", {
     method: "PUT",
     body: toMerchantProfileFormData(payload),
   });

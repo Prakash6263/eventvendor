@@ -1270,21 +1270,17 @@ export default function MerchantProfileWizard() {
     primaryPayload.append("signatory", (form.signatory || "").trim());
     primaryPayload.append("agreedToTerms", "true");
 
-    // 2. Documents for update-profile
-    const docPayload = new FormData();
-    docPayload.append("commercialPermitNumber", (form.commercialPermitNumber || "").trim());
-    docPayload.append("vatNumber", (form.vatNumber || "").trim());
     if (files.businessRegistrationImage) {
-      docPayload.append("businessRegistrationImage", files.businessRegistrationImage);
+      primaryPayload.append("businessRegistrationImage", files.businessRegistrationImage);
     }
     if (files.vatRegistrationImage) {
-      docPayload.append("vatRegistrationImage", files.vatRegistrationImage);
+      primaryPayload.append("vatRegistrationImage", files.vatRegistrationImage);
     }
     if (files.otherImage) {
-      docPayload.append("otherImage", files.otherImage);
+      primaryPayload.append("otherImage", files.otherImage);
     }
 
-    return { primaryPayload, docPayload };
+    return { primaryPayload };
   };
 
   const handleSubmitApplication = async () => {
@@ -1299,17 +1295,13 @@ export default function MerchantProfileWizard() {
         return;
       }
 
-      const { primaryPayload, docPayload } = buildSubmission();
-      await Promise.all([
-        authService.updateProfile(primaryPayload).catch((e) => {
-          console.warn("Primary profile update warning:", e);
-          return { status: false, message: e.message };
-        }),
-        authService.updateMerchantProfile(docPayload).catch((e) => {
-          console.warn("Merchant document update warning:", e);
-          return { status: false, message: e.message };
-        }),
-      ]);
+      const { primaryPayload } = buildSubmission();
+      const updateRes = await authService.updateProfile(primaryPayload);
+      if (updateRes && updateRes.status === false) {
+        setError(updateRes.message || "Failed to update merchant profile.");
+        setSaving(false);
+        return;
+      }
 
       const profileResponse = await authService.getMerchantProfile();
       localStorage.removeItem(DRAFT_KEY);

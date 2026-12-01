@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
 import { useRouter } from "next/navigation";
 import Header from "./Header";
 import Footer from "./Footer";
+import VendorSidebar from "./VendorSidebar";
 import { authService } from "../services/authService";
 import { initProfileFeature } from "../features/profileFeature";
 import { initEventsFeature } from "../features/eventsFeature";
@@ -263,6 +265,28 @@ export default function VendorHtmlPage({ markup }) {
     const cleanupChat = initChatFeature();
     return () => {
       if (typeof cleanupChat === "function") cleanupChat();
+    };
+  }, [markup]);
+
+  // 6. Unify Sidebar across all VendorHtmlPage routes using VendorSidebar component
+  useEffect(() => {
+    const rootEl = containerRef.current;
+    if (!rootEl) return;
+    const sidebarCol = rootEl.querySelector(".col-lg-3");
+    if (!sidebarCol) return;
+
+    const mountNode = document.createElement("div");
+    sidebarCol.innerHTML = "";
+    sidebarCol.appendChild(mountNode);
+    const root = createRoot(mountNode);
+    root.render(<VendorSidebar />);
+
+    return () => {
+      setTimeout(() => {
+        try {
+          root.unmount();
+        } catch (e) {}
+      }, 0);
     };
   }, [markup]);
 

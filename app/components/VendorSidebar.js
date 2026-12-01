@@ -123,8 +123,18 @@ export default function VendorSidebar() {
     { href: "/", label: t("side.dashboard"), icon: "fa-solid fa-gauge" },
     { href: "/vendor-profile", label: t("side.profile"), icon: "fa-solid fa-user" },
     { href: "/services", label: t("side.services"), icon: "fa-solid fa-bell-concierge" },
-    { href: "/all-events", label: t("side.allEvents"), icon: "fa-solid fa-layer-group" },
-    { href: "/reservation-list", label: t("side.reservationList"), icon: "fa-solid fa-calendar-check" },
+    {
+      href: "/all-events",
+      label: t("side.allEvents"),
+      icon: "fa-solid fa-layer-group",
+      match: (p) => p === "/all-events" || p.startsWith("/vendor-event-details"),
+    },
+    {
+      href: "/reservation-list",
+      label: t("side.reservationList"),
+      icon: "fa-solid fa-calendar-check",
+      match: (p) => p === "/reservation-list" || p.startsWith("/vendor-reservation-details"),
+    },
     { href: "/notifications", label: t("side.notifications"), icon: "fa-solid fa-bell" },
     { href: "/change-password", label: t("side.changePassword"), icon: "fa-solid fa-key" },
   ];
@@ -264,9 +274,10 @@ export default function VendorSidebar() {
       {/* Nav List */}
       <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "4px" }}>
         {navItems.map((item) => {
-          const isActive =
-            pathname === item.href ||
-            (item.href !== "/" && pathname.startsWith(item.href));
+          const isActive = item.match
+            ? item.match(pathname)
+            : pathname === item.href ||
+              (item.href !== "/" && pathname.startsWith(item.href));
 
           return (
             <li key={item.href}>

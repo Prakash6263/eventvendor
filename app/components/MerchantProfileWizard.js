@@ -1346,29 +1346,142 @@ export default function MerchantProfileWizard() {
   if (!started) {
     const rejected = normalizeApplicationStatus(profile?.applicationStatus) === "rejected";
     return (
-      <section className={statusStyles.statusCard}>
-        <h1 className={statusStyles.statusTitle}>{rejected ? "Application Needs Changes" : "Inactive Account"}</h1>
-        <div className={`${statusStyles.statusArtwork} ${statusStyles.inactiveArtwork}`} aria-hidden="true">
-          <span className={`${statusStyles.dot} ${statusStyles.dot1}`} />
-          <span className={`${statusStyles.dot} ${statusStyles.dot2}`} />
-          <span className={`${statusStyles.dot} ${statusStyles.dot3}`} />
-          <span className={`${statusStyles.dot} ${statusStyles.dot4}`} />
-          <span className={`${statusStyles.dot} ${statusStyles.dot5}`} />
-          <span className={`${statusStyles.dot} ${statusStyles.dot6}`} />
-          <div className={statusStyles.inactiveBadge} />
+      <section
+        style={{
+          maxWidth: "580px",
+          width: "100%",
+          margin: "12px auto",
+          background: "#ffffff",
+          border: "1px solid #e9eaf0",
+          borderRadius: "20px",
+          padding: "40px 32px",
+          boxShadow: "0 12px 32px rgba(23, 25, 37, 0.06)",
+          textAlign: "center",
+        }}
+      >
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "6px",
+            padding: "6px 14px",
+            borderRadius: "999px",
+            background: rejected ? "#fef2f2" : "#f0efff",
+            color: rejected ? "#dc2626" : "#3e56f0",
+            fontSize: "12px",
+            fontWeight: 600,
+            marginBottom: "18px",
+          }}
+        >
+          <i className={`fa-solid ${rejected ? "fa-circle-exclamation" : "fa-sparkles"}`} />
+          <span>{rejected ? "Action Required" : "Account Setup"}</span>
         </div>
-        <p className={statusStyles.statusText}>
+
+        <div
+          style={{
+            width: "68px",
+            height: "68px",
+            borderRadius: "18px",
+            background: rejected ? "#fef2f2" : "#f0efff",
+            color: rejected ? "#dc2626" : "#3e56f0",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: "28px",
+            margin: "0 auto 18px",
+          }}
+        >
+          <i className={`fa-solid ${rejected ? "fa-file-circle-exclamation" : "fa-store"}`} />
+        </div>
+
+        <h1
+          style={{
+            fontSize: "24px",
+            fontWeight: 800,
+            color: "#171925",
+            marginBottom: "10px",
+          }}
+        >
+          {rejected ? "Application Needs Changes" : "Complete Your Business Profile"}
+        </h1>
+
+        <p
+          style={{
+            fontSize: "14px",
+            color: "#5d6270",
+            lineHeight: 1.6,
+            maxWidth: "440px",
+            margin: "0 auto 24px",
+          }}
+        >
           {rejected
-            ? profile?.rejectionReason || "Please update the requested information and send your application again."
-            : "Your account is not active yet. Please complete your profile and send your request again to be added to the application."}
+            ? profile?.rejectionReason || "Please update the requested information and submit your application again."
+            : "Your account is verified. Complete your business details and verification documents to activate your vendor dashboard."}
         </p>
+
+        <div
+          className="row g-2 mb-4 text-start"
+          style={{ maxWidth: "480px", margin: "0 auto" }}
+        >
+          {[
+            { num: "1", label: "Business Info" },
+            { num: "2", label: "Documents & Bank" },
+            { num: "3", label: "Admin Approval" },
+          ].map((item) => (
+            <div key={item.num} className="col-4">
+              <div
+                style={{
+                  background: "#f7f8fc",
+                  border: "1px solid #e9eaf0",
+                  borderRadius: "12px",
+                  padding: "10px 8px",
+                  textAlign: "center",
+                }}
+              >
+                <div
+                  style={{
+                    width: "24px",
+                    height: "24px",
+                    borderRadius: "50%",
+                    background: "#3e56f0",
+                    color: "#ffffff",
+                    fontSize: "11px",
+                    fontWeight: 700,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    marginBottom: "4px",
+                  }}
+                >
+                  {item.num}
+                </div>
+                <div style={{ fontSize: "11.5px", fontWeight: 600, color: "#171925" }}>
+                  {item.label}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
         {error && <p className={`${statusStyles.statusMessage} ${statusStyles.statusError}`}>{error}</p>}
+
         <button
           type="button"
-          className={statusStyles.statusAction}
-          onClick={() => { setStarted(true); setError(""); }}
+          className="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2"
+          onClick={() => {
+            setStarted(true);
+            setError("");
+          }}
+          style={{
+            padding: "12px 28px",
+            borderRadius: "10px",
+            fontSize: "14px",
+            fontWeight: 600,
+            boxShadow: "0 6px 18px rgba(62, 86, 240, 0.25)",
+          }}
         >
-          {rejected ? "UPDATE PROFILE" : "CLICK TO COMPLETE PROFILE"}
+          <span>{rejected ? "Update Profile" : "Complete Profile"}</span>
+          <i className="fa-solid fa-arrow-right" style={{ fontSize: "12px" }} />
         </button>
       </section>
     );

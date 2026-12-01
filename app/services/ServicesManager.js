@@ -903,7 +903,11 @@ export default function ServicesManager() {
 
     let initLocations = [];
     if (Array.isArray(targetService?.serviceLocationIds) && targetService.serviceLocationIds.length > 0) {
-      initLocations = targetService.serviceLocationIds;
+      initLocations = targetService.serviceLocationIds.filter((l) => {
+        if (!l || typeof l !== "object") return false;
+        const sId = String(l.serviceId?._id || l.serviceId || "");
+        return !sId || !realServiceId || sId === String(realServiceId);
+      });
     }
     setLocations(initLocations);
 

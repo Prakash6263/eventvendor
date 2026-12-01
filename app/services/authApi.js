@@ -234,14 +234,18 @@ export const updateMerchantProfileApi = async (payload) => {
   });
 };
 
-export const getMerchantLocationsApi = async ({ locationId } = {}) => {
+export const getMerchantLocationsApi = async ({ locationId, serviceId } = {}) => {
   if (locationId) {
     const query = `?${new URLSearchParams({ locationId }).toString()}`;
     return await apiRequest(`https://eventuna.com/api/merchant/location${query}`, {
       method: "GET",
     });
   }
-  return await apiRequest("https://eventuna.com/api/merchant/alllocations", {
+  let url = "https://eventuna.com/api/merchant/alllocations";
+  if (serviceId) {
+    url += `?${new URLSearchParams({ serviceId }).toString()}`;
+  }
+  return await apiRequest(url, {
     method: "GET",
   });
 };
@@ -397,8 +401,12 @@ export const deleteMerchantLocationMediaApi = async ({ locationId, mediaId }) =>
   });
 };
 
-export const getProductCategoriesApi = async () => {
-  return await apiRequest("https://eventuna.com/api/products/categories", {
+export const getProductCategoriesApi = async ({ serviceId } = {}) => {
+  let url = "https://eventuna.com/api/products/categories";
+  if (serviceId) {
+    url += `?${new URLSearchParams({ serviceId }).toString()}`;
+  }
+  return await apiRequest(url, {
     method: "GET",
   });
 };

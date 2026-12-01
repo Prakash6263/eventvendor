@@ -661,36 +661,50 @@ export default function ServicesManager() {
         : [];
       setSubServices(subList);
 
-      // Load locations, categories, coupons
-      const [locRes, catRes, coupRes] = await Promise.all([
-        authService.getMerchantLocations().catch(() => null),
-        authService.getProductCategories().catch(() => null),
-        authService.getMerchantCoupons().catch(() => null),
-      ]);
+      // Load locations, categories, coupons scoped strictly to active serviceId
+      const activeSvcId = selectedService?._id || allMerchantServices[0]?._id || "";
+      if (activeSvcId) {
+        const [locRes, catRes, coupRes] = await Promise.all([
+          authService.getMerchantLocations({ serviceId: activeSvcId }).catch(() => null),
+          authService.getProductCategories({ serviceId: activeSvcId }).catch(() => null),
+          authService.getMerchantCoupons({ serviceId: activeSvcId }).catch(() => null),
+        ]);
 
-      const locList = Array.isArray(locRes?.data)
-        ? locRes.data
-        : Array.isArray(locRes?.data?.locations)
-        ? locRes.data.locations
-        : Array.isArray(locRes?.locations)
-        ? locRes.locations
-        : [];
-      setLocations(locList);
+        const locList = Array.isArray(locRes?.data)
+          ? locRes.data
+          : Array.isArray(locRes?.data?.locations)
+          ? locRes.data.locations
+          : Array.isArray(locRes?.locations)
+          ? locRes.locations
+          : [];
+        setLocations(locList);
 
-      const catList = Array.isArray(catRes?.data) ? catRes.data : [];
-      setCategories(catList);
-      if (catList.length > 0) {
-        const firstCId = catList[0]._id || catList[0].id || "";
-        setSelectedCategoryId((prev) => prev || firstCId);
-        setNewDish((prev) => ({ ...prev, categoryId: prev.categoryId || firstCId }));
+        const catList = (Array.isArray(catRes?.data) ? catRes.data : []).filter(
+          (c) => String(c.serviceId?._id || c.serviceId || "") === String(activeSvcId)
+        );
+        setCategories(catList);
+        if (catList.length > 0) {
+          const firstCId = catList[0]._id || catList[0].id || "";
+          setSelectedCategoryId(firstCId);
+          setNewDish((prev) => ({ ...prev, categoryId: firstCId }));
+        } else {
+          setSelectedCategoryId("");
+          setDishes([]);
+        }
+
+        const coupList = Array.isArray(coupRes?.data)
+          ? coupRes.data
+          : Array.isArray(coupRes?.data?.coupons)
+          ? coupRes.data.coupons
+          : [];
+        setCoupons(coupList);
+      } else {
+        setLocations([]);
+        setCategories([]);
+        setSelectedCategoryId("");
+        setDishes([]);
+        setCoupons([]);
       }
-
-      const coupList = Array.isArray(coupRes?.data)
-        ? coupRes.data
-        : Array.isArray(coupRes?.data?.coupons)
-        ? coupRes.data.coupons
-        : [];
-      setCoupons(coupList);
     } catch (err) {
       console.error("Failed to load services data:", err);
     } finally {
@@ -907,9 +921,15 @@ export default function ServicesManager() {
       setLoadingSubServices(true);
       const [subRes, locRes, catRes, coupRes] = await Promise.all([
         authService.getSubServices({ id: subCategoryId }).catch(() => null),
-        authService.getMerchantLocations().catch(() => null),
-        authService.getProductCategories().catch(() => null),
-        authService.getMerchantCoupons().catch(() => null),
+        realServiceId
+          ? authService.getMerchantLocations({ serviceId: realServiceId }).catch(() => null)
+          : Promise.resolve(null),
+        realServiceId
+          ? authService.getProductCategories({ serviceId: realServiceId }).catch(() => null)
+          : Promise.resolve(null),
+        realServiceId
+          ? authService.getMerchantCoupons({ serviceId: realServiceId }).catch(() => null)
+          : Promise.resolve(null),
       ]);
 
       const subList = Array.isArray(subRes?.services)
@@ -931,29 +951,24 @@ export default function ServicesManager() {
         ? locRes.locations
         : [];
 
-      // Merge locations from both service.serviceLocationIds and alllocations API
+      // Merge locations strictly for this serviceId (never leak other services' locations)
       const locMap = new Map();
       initLocations.forEach((l) => {
         if (l && (l._id || l.id)) locMap.set(String(l._id || l.id), l);
       });
       allLocs.forEach((l) => {
         const sId = String(l.serviceId?._id || l.serviceId || "");
-        if (!realServiceId || !sId || sId === String(realServiceId)) {
+        if (realServiceId && sId === String(realServiceId)) {
           locMap.set(String(l._id || l.id), l);
         }
       });
-      let finalLocs = Array.from(locMap.values());
-      if (finalLocs.length === 0 && allLocs.length > 0) {
-        finalLocs = allLocs;
-      }
-      setLocations(finalLocs);
+      setLocations(Array.from(locMap.values()));
 
-      // Categories
+      // Categories strictly scoped to realServiceId
       const allCats = Array.isArray(catRes?.data) ? catRes.data : [];
-      const serviceCats = allCats.filter(
-        (c) => !c.serviceId || (c.serviceId?._id || c.serviceId) === realServiceId
-      );
-      const relevantCats = serviceCats.length > 0 ? serviceCats : allCats;
+      const relevantCats = realServiceId
+        ? allCats.filter((c) => String(c.serviceId?._id || c.serviceId || "") === String(realServiceId))
+        : [];
       setCategories(relevantCats);
 
       const firstCat = relevantCats[0];
@@ -1199,7 +1214,7 @@ export default function ServicesManager() {
         setLocationPhotoDesc("");
 
         // Refresh locations
-        const locRes = await authService.getMerchantLocations().catch(() => null);
+        const locRes = await authService.getMerchantLocations({ serviceId: form.serviceId }).catch(() => null);
         const locList = Array.isArray(locRes?.data)
           ? locRes.data
           : Array.isArray(locRes?.data?.locations)
@@ -1382,7 +1397,7 @@ export default function ServicesManager() {
         setCoupons((prev) => [...prev, { ...newCoupon, couponName: newCoupon.couponName.toUpperCase().trim() }]);
         setNewCoupon({ couponName: "", discount: "", validFrom: "", validTo: "", description: "" });
         // Refresh coupon list
-        const coupRes = await authService.getMerchantCoupons().catch(() => null);
+        const coupRes = await authService.getMerchantCoupons({ serviceId: form.serviceId }).catch(() => null);
         const list = Array.isArray(coupRes?.data)
           ? coupRes.data
           : Array.isArray(coupRes?.data?.coupons)

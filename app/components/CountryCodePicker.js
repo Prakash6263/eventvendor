@@ -81,26 +81,35 @@ export default function CountryCodePicker({ value, onChange, className, style })
           }}
         >
           {/* Search Input */}
-          <div className="position-relative mb-2">
+          <div
+            className="mb-2 d-flex align-items-center gap-2"
+            style={{
+              backgroundColor: "#f7f8fc",
+              borderRadius: "10px",
+              border: "1px solid #e9eaf0",
+              padding: "0 10px",
+              height: "38px",
+            }}
+          >
             <i
-              className="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3"
-              style={{ fontSize: "12px", color: "#94a3b8" }}
+              className="fa-solid fa-magnifying-glass"
+              style={{ fontSize: "12px", color: "#94a3b8", flexShrink: 0 }}
             />
             <input
               type="text"
-              className="form-control form-control-sm border-0"
               placeholder="Search country or code..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               autoFocus
               style={{
-                backgroundColor: "#f7f8fc",
-                borderRadius: "10px",
-                paddingLeft: "34px",
-                paddingRight: searchQuery ? "28px" : "12px",
-                height: "36px",
+                flex: 1,
+                minWidth: 0,
+                border: "none",
+                outline: "none",
+                background: "transparent",
                 fontSize: "13px",
                 color: "#171925",
+                padding: 0,
               }}
             />
             {searchQuery && (
@@ -109,16 +118,13 @@ export default function CountryCodePicker({ value, onChange, className, style })
                 aria-label="Clear search"
                 onClick={() => setSearchQuery("")}
                 style={{
-                  position: "absolute",
-                  right: "8px",
-                  top: "50%",
-                  transform: "translateY(-50%)",
                   border: "none",
                   background: "transparent",
                   color: "#94a3b8",
                   fontSize: "12px",
                   cursor: "pointer",
                   padding: "2px 4px",
+                  flexShrink: 0,
                 }}
               >
                 <i className="fa-solid fa-xmark" />
@@ -206,3 +212,4 @@ export default function CountryCodePicker({ value, onChange, className, style })
     </div>
   );
 }
+

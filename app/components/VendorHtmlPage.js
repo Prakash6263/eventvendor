@@ -14,6 +14,16 @@ import { initChatFeature } from "../features/chatFeature";
 // Module-level profile cache — persists across tab switches
 let _cachedSidebarProfile = null;
 
+const buildUnifiedLoaderHtml = (title = "Loading...", subtitle = "Please wait a moment.") => `
+  <div class="text-center py-5 eventuna-unified-loader">
+    <div class="spinner-border text-primary mb-3" role="status" style="width: 2.5rem; height: 2.5rem;">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <h6 class="fw-semibold text-dark mb-1">${title}</h6>
+    <p class="small text-muted mb-0">${subtitle}</p>
+  </div>
+`;
+
 export default function VendorHtmlPage({ markup }) {
   const router = useRouter();
   const containerRef = useRef(null);
@@ -121,24 +131,11 @@ export default function VendorHtmlPage({ markup }) {
 
         if (path === "/vendor-event-details") {
           const detailContainer = document.querySelector(".col-lg-9 .content-card, .user-profile-wrapper .content-card");
-          if (detailContainer && !detailContainer.querySelector(".placeholder-glow")) {
-            detailContainer.innerHTML = `
-              <div class="p-3" style="min-height: 480px;">
-                <div class="d-flex align-items-center gap-2 mb-4">
-                  <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-                  <span class="text-muted fw-semibold small">Loading event details...</span>
-                </div>
-                <div class="placeholder-glow">
-                  <div class="placeholder col-12 mb-4 rounded-4" style="height: 230px; background:#e2e8f0;"></div>
-                  <div class="placeholder col-6 mb-3 rounded-2" style="height: 28px; background:#e2e8f0;"></div>
-                  <div class="placeholder col-4 mb-4 rounded-2" style="height: 18px; background:#e2e8f0;"></div>
-                  <div class="d-flex flex-column gap-3">
-                    <div class="placeholder col-12 rounded-3" style="height: 56px; background:#f1f5f9;"></div>
-                    <div class="placeholder col-12 rounded-3" style="height: 56px; background:#f1f5f9;"></div>
-                  </div>
-                </div>
-              </div>
-            `;
+          if (detailContainer && !detailContainer.querySelector(".eventuna-unified-loader")) {
+            detailContainer.innerHTML = buildUnifiedLoaderHtml(
+              "Loading event details...",
+              "Please wait while we fetch event information."
+            );
           }
         }
 
@@ -173,24 +170,11 @@ export default function VendorHtmlPage({ markup }) {
 
         if (path === "/vendor-reservation-details") {
           const detailContainer = document.querySelector(".col-lg-9 .content-card, .user-profile-wrapper .content-card");
-          if (detailContainer && !detailContainer.querySelector(".placeholder-glow")) {
-            detailContainer.innerHTML = `
-              <div class="p-3" style="min-height: 480px;">
-                <div class="d-flex align-items-center gap-2 mb-4">
-                  <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-                  <span class="text-muted fw-semibold small">Loading booking details...</span>
-                </div>
-                <div class="placeholder-glow">
-                  <div class="placeholder col-12 mb-4 rounded-4" style="height: 230px; background:#e2e8f0;"></div>
-                  <div class="placeholder col-6 mb-3 rounded-2" style="height: 28px; background:#e2e8f0;"></div>
-                  <div class="placeholder col-4 mb-4 rounded-2" style="height: 18px; background:#e2e8f0;"></div>
-                  <div class="d-flex flex-column gap-3">
-                    <div class="placeholder col-12 rounded-3" style="height: 56px; background:#f1f5f9;"></div>
-                    <div class="placeholder col-12 rounded-3" style="height: 56px; background:#f1f5f9;"></div>
-                  </div>
-                </div>
-              </div>
-            `;
+          if (detailContainer && !detailContainer.querySelector(".eventuna-unified-loader")) {
+            detailContainer.innerHTML = buildUnifiedLoaderHtml(
+              "Loading booking details...",
+              "Please wait while we fetch booking information."
+            );
           }
         } else if (path === "/reservation-list") {
           const mainCard = document.querySelector(".col-lg-9 .content-card, .user-profile-wrapper .content-card");
@@ -202,13 +186,7 @@ export default function VendorHtmlPage({ markup }) {
                   <small class="text-muted">Manage your event service bookings and customer orders</small>
                 </div>
               </div>
-              <div class="text-center py-5">
-                <div class="spinner-border text-primary mb-3" role="status" style="width: 2.5rem; height: 2.5rem;">
-                  <span class="visually-hidden">Loading...</span>
-                </div>
-                <h6 class="fw-semibold text-dark mb-1">Loading reservation requests...</h6>
-                <p class="small text-muted mb-0">Please wait while we fetch your latest bookings.</p>
-              </div>
+              ${buildUnifiedLoaderHtml("Loading reservation requests...", "Please wait while we fetch your latest bookings.")}
             `;
           }
         } else if (path === "/") {
@@ -223,12 +201,7 @@ export default function VendorHtmlPage({ markup }) {
             ? (overviewCard.querySelector(".d-flex.flex-column") || overviewCard.querySelector('[class*="flex-column"]'))
             : null;
           if (overviewContainer) {
-            overviewContainer.innerHTML = `
-              <div class="text-center py-4">
-                <div class="spinner-border spinner-border-sm text-primary mb-2" role="status"></div>
-                <p class="small text-muted mb-0">Loading reservation requests...</p>
-              </div>
-            `;
+            overviewContainer.innerHTML = buildUnifiedLoaderHtml("Loading reservation requests...", "Please wait a moment.");
           }
         }
 

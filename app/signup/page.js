@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { authService } from "../services/authService";
-import { countryCodes } from "../utils/countryCodes";
+import CountryCodePicker from "../components/CountryCodePicker";
 import styles from "./signup.module.css";
 
 export default function SignupPage() {
@@ -175,30 +175,10 @@ export default function SignupPage() {
                 <i className="fa-solid fa-phone" />
               </span>
               <div className={styles.phoneGroup}>
-                <select
-                  className={styles.phoneSelect}
+                <CountryCodePicker
                   value={form.countryCode}
-                  onChange={(e) => updateField("countryCode", e.target.value)}
-                  style={{
-                    border: "none",
-                    background: "transparent",
-                    fontWeight: "700",
-                    color: "#111827",
-                    fontSize: "14px",
-                    outline: "none",
-                    cursor: "pointer",
-                    paddingRight: "6px",
-                    maxWidth: "110px",
-                    textOverflow: "ellipsis"
-                  }}
-                  aria-label="Country Code"
-                >
-                  {countryCodes.map((c, i) => (
-                    <option key={`${c.code}-${c.iso || i}`} value={c.code}>
-                      {c.flag} {c.country} ({c.code})
-                    </option>
-                  ))}
-                </select>
+                  onChange={(code) => updateField("countryCode", code)}
+                />
                 <input
                   className={styles.inputField}
                   type="tel"

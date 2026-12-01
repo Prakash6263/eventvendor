@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { createRoot } from "react-dom/client";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -30,6 +30,7 @@ export default function VendorHtmlPage({ markup }) {
   const router = useRouter();
   const containerRef = useRef(null);
   const reactRootRef = useRef(null);
+  const [sidebarHost, setSidebarHost] = useState(null);
 
   // 1. SPA Link Interceptor
   useEffect(() => {
@@ -268,25 +269,23 @@ export default function VendorHtmlPage({ markup }) {
     };
   }, [markup]);
 
-  // 6. Unify Sidebar across all VendorHtmlPage routes using VendorSidebar component
+  // 6. Unify Sidebar across all VendorHtmlPage routes via React Portal (keeps AppRouter & LanguageContext)
   useEffect(() => {
     const rootEl = containerRef.current;
     if (!rootEl) return;
     const sidebarCol = rootEl.querySelector(".col-lg-3");
-    if (!sidebarCol) return;
+    if (!sidebarCol) {
+      setSidebarHost(null);
+      return;
+    }
 
     const mountNode = document.createElement("div");
     sidebarCol.innerHTML = "";
     sidebarCol.appendChild(mountNode);
-    const root = createRoot(mountNode);
-    root.render(<VendorSidebar />);
+    setSidebarHost(mountNode);
 
     return () => {
-      setTimeout(() => {
-        try {
-          root.unmount();
-        } catch (e) {}
-      }, 0);
+      setSidebarHost(null);
     };
   }, [markup]);
 
@@ -324,6 +323,7 @@ export default function VendorHtmlPage({ markup }) {
     <>
       <Header />
       <div ref={containerRef} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: balancedContent }} />
+      {sidebarHost ? createPortal(<VendorSidebar />, sidebarHost) : null}
       <Footer />
     </>
   );

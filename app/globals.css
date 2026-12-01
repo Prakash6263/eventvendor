@@ -842,3 +842,97 @@ textarea,
   box-shadow: 0 0 0 0.2rem rgba(62, 86, 240, 0.16) !important;
 }
 
+/* ── HTML Template Dashboard Styles (Matching dashboard.html) ── */
+:root {
+  --primary: #635bff;
+  --primary-light: #f0efff;
+  --dark: #171925;
+  --text: #5d6270;
+  --border: #e9eaf0;
+  --bg: #f7f8fc;
+}
+
+.welcome-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.welcome-section h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.welcome-section p {
+  color: var(--text);
+  font-size: 14px;
+  margin: 0;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  height: 100%;
+  box-shadow: none;
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.stat-card h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.stat-card p {
+  color: var(--text);
+  font-size: 12px;
+  margin: 0;
+}
+
+.content-card {
+  background: #ffffff;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  padding: 22px !important;
+  box-shadow: 0 4px 16px rgba(23, 25, 37, 0.03);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 28px 0 18px;
+}
+
+.section-header h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0;
+}
+
+.view-all {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+

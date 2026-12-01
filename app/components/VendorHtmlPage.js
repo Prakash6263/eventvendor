@@ -192,6 +192,44 @@ export default function VendorHtmlPage({ markup }) {
               </div>
             `;
           }
+        } else if (path === "/reservation-list") {
+          const mainCard = document.querySelector(".col-lg-9 .content-card, .user-profile-wrapper .content-card");
+          if (mainCard) {
+            mainCard.innerHTML = `
+              <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <div>
+                  <h4 class="fw-bold m-0" style="font-size:22px; color:#0c1b33;">Booking Request</h4>
+                  <small class="text-muted">Manage your event service bookings and customer orders</small>
+                </div>
+              </div>
+              <div class="text-center py-5">
+                <div class="spinner-border text-primary mb-3" role="status" style="width: 2.5rem; height: 2.5rem;">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+                <h6 class="fw-semibold text-dark mb-1">Loading reservation requests...</h6>
+                <p class="small text-muted mb-0">Please wait while we fetch your latest bookings.</p>
+              </div>
+            `;
+          }
+        } else if (path === "/") {
+          const allContentCards = Array.from(
+            document.querySelectorAll(".user-profile-wrapper .content-card, .col-lg-9 .content-card")
+          );
+          const overviewCard =
+            allContentCards.find((c) => c.innerHTML.includes("Reservation Request Overview") || c.innerHTML.includes("Reservation Request")) ||
+            allContentCards.find((_, i) => i === 1) ||
+            allContentCards[allContentCards.length - 1];
+          const overviewContainer = overviewCard
+            ? (overviewCard.querySelector(".d-flex.flex-column") || overviewCard.querySelector('[class*="flex-column"]'))
+            : null;
+          if (overviewContainer) {
+            overviewContainer.innerHTML = `
+              <div class="text-center py-4">
+                <div class="spinner-border spinner-border-sm text-primary mb-2" role="status"></div>
+                <p class="small text-muted mb-0">Loading reservation requests...</p>
+              </div>
+            `;
+          }
         }
 
         const [bookingRequestsRes, reservationsRes, allEventsRes, onlyEventsRes] = await Promise.all([

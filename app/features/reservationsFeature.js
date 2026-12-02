@@ -398,8 +398,14 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
 
         try {
           let res = null;
-          const statusPayload = selectedAction === "confirm" ? "accepted" : "rejected";
-          try {
+          const isServiceBooking = Boolean(
+            item.isBookingRequest ||
+            item.additionalServiceId ||
+            item.finalAmount ||
+            (Array.isArray(item.products) && item.products.length > 0)
+          );
+          if (isServiceBooking) {
+            const statusPayload = selectedAction === "confirm" ? "confirmed" : "reject";
             res = await authService.updateMerchantBookingRequestStatus({
               requestId: resId,
               bookingId: resId,
@@ -408,11 +414,7 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
               reason: cancelReason,
               cancelReason
             });
-          } catch {
-            res = null;
-          }
-
-          if (!res || !res.status) {
+          } else {
             res =
               selectedAction === "confirm"
                 ? await authService.activateReservation({ reservationId: resId, cancelReason })

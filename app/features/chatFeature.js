@@ -1,7 +1,7 @@
 import { authService } from "../services/authService";
 
 export function initChatFeature() {
-  if (typeof window === "undefined" || window.location.pathname !== "/chat") return;
+  if (typeof window === "undefined" || window.location.pathname.replace(/\/+$/, "") !== "/chat") return;
 
   const params = new URLSearchParams(window.location.search);
   const eventId = params.get("eventId");
@@ -12,6 +12,49 @@ export function initChatFeature() {
   const chatHeader = document.querySelector(".chat-header");
   const chatForm = document.querySelector("#chatForm");
   const messageInput = document.querySelector("#messageInput");
+
+  const applyHeaderCustomer = (u = {}) => {
+    if (!chatHeader) return;
+    if (!chatHeader.querySelector("#chatBackBtn")) {
+      const backBtnHtml = `
+        <a href="/reservation-list" id="chatBackBtn" class="btn btn-sm btn-light border rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5 text-secondary me-2" style="font-size: 13px; text-decoration: none;">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Back</span>
+        </a>
+      `;
+      chatHeader.insertAdjacentHTML("afterbegin", backBtnHtml);
+    }
+
+    const customerName =
+      u.fullName ||
+      u.name ||
+      (u.firstName ? `${u.firstName} ${u.lastName || ""}`.trim() : "") ||
+      u.userName ||
+      queryUserName ||
+      "Customer";
+
+    const defaultAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(customerName)}&background=eef2ff&color=4f46e5&size=88`;
+    const pic = (u.profilePic && typeof u.profilePic === "string" && u.profilePic.startsWith("http")) ? u.profilePic : defaultAvatar;
+
+    const avatarImg = chatHeader.querySelector("#chatCustomerAvatar, .avatar-img");
+    if (avatarImg) {
+      avatarImg.src = pic;
+      avatarImg.alt = customerName;
+      avatarImg.onerror = () => { avatarImg.src = defaultAvatar; };
+    }
+
+    const nameEl = chatHeader.querySelector("#chatCustomerName, h6");
+    if (nameEl) nameEl.textContent = customerName;
+
+    const statusText = chatHeader.querySelector("#chatCustomerStatus, small");
+    if (statusText) {
+      statusText.innerHTML = `<i class="bi bi-circle-fill me-1" style="font-size: 7px;"></i>Online • Customer`;
+      statusText.className = "text-success fw-semibold d-inline-flex align-items-center";
+    }
+  };
+
+  // Immediately show customer name from query params while API loads
+  applyHeaderCustomer();
 
   // Remove dummy file/image attachment buttons since chat API is text-only
   if (chatForm) {
@@ -64,57 +107,31 @@ export function initChatFeature() {
 
   async function loadChat() {
     try {
-      const res = await authService.getMerchantChat({ eventId, userId });
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Request timed out while loading conversation.")), 12000)
+      );
+      const res = await Promise.race([
+        authService.getMerchantChat({ eventId, userId }),
+        timeoutPromise,
+      ]);
       if (!res || !res.status || !res.data) {
         throw new Error(res?.message || "Failed to load chat");
       }
 
       currentChatId = res.data?._id || res.data?.chatId || res.data?.chat?._id || currentChatId;
-      const { participants, messages } = res.data;
+      const participants = res.data?.participants || {};
+      const messages = Array.isArray(res.data?.messages)
+        ? res.data.messages
+        : Array.isArray(res.messages)
+        ? res.messages
+        : [];
 
       // Update Header with user profile and back button
-      if (chatHeader) {
-        if (!chatHeader.querySelector("#chatBackBtn")) {
-          const backBtnHtml = `
-            <a href="/reservation-list" id="chatBackBtn" class="btn btn-sm btn-light border rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5 text-secondary me-2" style="font-size: 13px; text-decoration: none;">
-              <i class="fa-solid fa-arrow-left"></i>
-              <span>Back</span>
-            </a>
-          `;
-          chatHeader.insertAdjacentHTML("afterbegin", backBtnHtml);
-        }
-
-        const u = participants?.user || participants?.customer || res.data?.user || {};
-        const customerName =
-          u.fullName ||
-          u.name ||
-          (u.firstName ? `${u.firstName} ${u.lastName || ""}`.trim() : "") ||
-          u.userName ||
-          queryUserName ||
-          "Customer";
-
-        const defaultAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(customerName)}&background=eef2ff&color=4f46e5&size=88`;
-        const pic = (u.profilePic && typeof u.profilePic === "string" && u.profilePic.startsWith("http")) ? u.profilePic : defaultAvatar;
-
-        const avatarImg = chatHeader.querySelector("#chatCustomerAvatar, .avatar-img");
-        if (avatarImg) {
-          avatarImg.src = pic;
-          avatarImg.alt = customerName;
-          avatarImg.onerror = () => { avatarImg.src = defaultAvatar; };
-        }
-
-        const nameEl = chatHeader.querySelector("#chatCustomerName, h6");
-        if (nameEl) nameEl.textContent = customerName;
-
-        const statusText = chatHeader.querySelector("#chatCustomerStatus, small");
-        if (statusText) {
-          statusText.innerHTML = `<i class="bi bi-circle-fill me-1" style="font-size: 7px;"></i>Online • Customer`;
-          statusText.className = "text-success fw-semibold d-inline-flex align-items-center";
-        }
-      }
+      const u = participants?.user || participants?.customer || res.data?.user || {};
+      applyHeaderCustomer(u);
 
       // Populate messages only if changed to prevent scroll jumping
-      if (chatBody && Array.isArray(messages)) {
+      if (chatBody) {
         const messagesHash = JSON.stringify(messages);
         if (messagesHash !== lastMessagesHash) {
           lastMessagesHash = messagesHash;

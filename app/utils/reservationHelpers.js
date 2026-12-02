@@ -87,6 +87,23 @@ export const buildBookingRequestCardHtml = (item, idx, allEvents = []) => {
   const { shortDate } = formatEventDate(rawDate);
   const statusBadge = getIosStatusBadge(item.status);
   const resId = item._id || item.id || "";
+  const isServiceBooking = Boolean(
+    item.isBookingRequest ||
+    item.additionalServiceId ||
+    item.finalAmount ||
+    (Array.isArray(item.products) && item.products.length > 0)
+  );
+  const productsCount = Array.isArray(item.products) ? item.products.length : 0;
+  const serviceLabel =
+    item.additionalServiceId?.servicesName ||
+    item.serviceName ||
+    (isServiceBooking ? "Additional Service" : "Table Reservation");
+  const badgeText = isServiceBooking
+    ? `${serviceLabel}${productsCount > 0 ? ` · ${productsCount} item${productsCount > 1 ? "s" : ""}` : ""}${item.finalAmount ? ` · SAR ${item.finalAmount}` : ""}`
+    : `Table Reservation${item.adultCount ? ` · ${item.adultCount} Guests` : ""}`;
+  const badgeStyle = isServiceBooking
+    ? "background:#f0efff; color:#3e56f0; border:1px solid rgba(62,86,240,0.2);"
+    : "background:#f1f5f9; color:#475569; border:1px solid #e2e8f0;";
 
   return `
     <div class="modern-card p-3 mb-3 bg-white border rounded-4 shadow-xs" style="transition: all 0.2s ease;">
@@ -95,7 +112,10 @@ export const buildBookingRequestCardHtml = (item, idx, allEvents = []) => {
           <img src="${eventImg}" alt="${eventTitle}" style="width:100%; height:100%; object-fit:cover;" onError="this.onerror=null;this.src='${EVENT_DEFAULT_SVG}';" />
         </div>
         <div class="flex-grow-1 overflow-hidden">
-          <h6 class="fw-bold mb-1 text-dark text-truncate" style="font-size:16px;">${eventTitle}</h6>
+          <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-1">
+            <h6 class="fw-bold m-0 text-dark text-truncate" style="font-size:16px;">${eventTitle}</h6>
+            <span class="badge rounded-pill px-2.5 py-1 fw-semibold" style="font-size:11px; ${badgeStyle}">${badgeText}</span>
+          </div>
           <p class="text-muted small mb-1 text-truncate" title="${addressStr}" style="font-size:12.5px;">
             <i class="bi bi-geo-alt-fill text-muted me-1"></i>${addressStr}
           </p>

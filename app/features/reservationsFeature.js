@@ -221,12 +221,12 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
             <small class="text-muted" style="font-size:13px;">${serviceName}</small>
           </div>
           <button type="button" id="toggleOrderItemsBtn" class="btn btn-sm btn-primary rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-2" style="background:#5b6ef5; border:none;">
-            <span>Show</span> <i class="fa-solid fa-list-check"></i>
+            <span>${products.length > 0 ? "Hide" : "Show"}</span> <i class="fa-solid fa-list-check"></i>
           </button>
         </div>
 
         <!-- Ordered Products Accordion/Dropdown -->
-        <div id="orderItemsSection" style="display:none;" class="p-3 rounded-4 bg-white border mb-2">
+        <div id="orderItemsSection" style="display:${products.length > 0 ? "block" : "none"};" class="p-3 rounded-4 bg-white border mb-2">
           <h6 class="fw-bold text-dark mb-3 border-bottom pb-2">Order Items (${products.length})</h6>
           ${products.length > 0 ? products.map(prod => `
             <div class="d-flex align-items-center justify-content-between p-2 mb-2 rounded-3 bg-light">
@@ -237,13 +237,13 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
                   <small class="text-muted">Qty: ${prod.quantity}</small>
                 </div>
               </div>
-              <span class="fw-bold text-dark" style="font-size:14px;">$${prod.total > 0 ? prod.total.toFixed(2) : (prod.price > 0 ? prod.price.toFixed(2) : '0.00')}</span>
+              <span class="fw-bold text-dark" style="font-size:14px;">SAR ${prod.total > 0 ? prod.total.toFixed(2) : (prod.price > 0 ? prod.price.toFixed(2) : '0.00')}</span>
             </div>
           `).join("") : `<p class="text-muted small mb-0">No items specified.</p>`}
           ${item.finalAmount ? `
             <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-2">
               <span class="fw-bold text-dark">Total Amount:</span>
-              <span class="fw-bold text-primary fs-6">$${item.finalAmount}</span>
+              <span class="fw-bold text-primary fs-6">SAR ${item.finalAmount}</span>
             </div>
           ` : ''}
         </div>

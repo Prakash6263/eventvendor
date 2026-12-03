@@ -459,17 +459,22 @@ export default function VendorDashboardPage() {
                       Feedback and star ratings received from event hosts &amp; guests
                     </p>
                   </div>
-                  <div
-                    className="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill"
-                    style={{ background: "#fffbeb", border: "1px solid #fde68a" }}
-                  >
-                    <i className="bi bi-star-fill text-warning"></i>
-                    <span className="fw-bold" style={{ color: "#171925", fontSize: "14px" }}>
-                      {ratingSummary.averageRating.toFixed(1)}
-                    </span>
-                    <span className="text-muted small">
-                      ({ratingSummary.totalReviews} {ratingSummary.totalReviews === 1 ? "review" : "reviews"})
-                    </span>
+                  <div className="d-flex align-items-center gap-3 flex-wrap">
+                    <div
+                      className="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill"
+                      style={{ background: "#fffbeb", border: "1px solid #fde68a" }}
+                    >
+                      <i className="bi bi-star-fill text-warning"></i>
+                      <span className="fw-bold" style={{ color: "#171925", fontSize: "14px" }}>
+                        {ratingSummary.averageRating.toFixed(1)}
+                      </span>
+                      <span className="text-muted small">
+                        ({ratingSummary.totalReviews} {ratingSummary.totalReviews === 1 ? "review" : "reviews"})
+                      </span>
+                    </div>
+                    <Link href="/reviews" className="view-all text-decoration-none fw-semibold" style={{ fontSize: "13.5px" }}>
+                      See All <i className="bi bi-arrow-right ms-1"></i>
+                    </Link>
                   </div>
                 </div>
 
@@ -481,7 +486,7 @@ export default function VendorDashboardPage() {
                   </div>
                 ) : (
                   <div className="d-flex flex-column gap-3">
-                    {reviews.map((rev, idx) => {
+                    {reviews.slice(0, 5).map((rev, idx) => {
                       const rId = rev?._id || `rev-${idx}`;
                       const reviewerName = rev?.userId?.fullName || "Customer";
                       const reviewerPic = rev?.userId?.profilePic || "";

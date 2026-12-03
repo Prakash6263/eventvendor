@@ -14,6 +14,8 @@ export default function VendorDashboardPage() {
   const [servicesCount, setServicesCount] = useState(0);
   const [events, setEvents] = useState([]);
   const [reservations, setReservations] = useState([]);
+  const [reviews, setReviews] = useState([]);
+  const [ratingSummary, setRatingSummary] = useState({ averageRating: 0, totalReviews: 0 });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -73,6 +75,45 @@ export default function VendorDashboardPage() {
         addReqs(reqRes?.data);
         addReqs(resvEvRes?.data);
         setReservations(Array.from(rMap.values()));
+
+        // Fetch received ratings across parent merchant ID and all merchant service IDs
+        const ratingIds = new Set();
+        if (profRes?.data?._id) ratingIds.add(String(profRes.data._id));
+        if (Array.isArray(svcRes?.data)) {
+          svcRes.data.forEach((grp) => {
+            if (Array.isArray(grp?.services)) {
+              grp.services.forEach((svc) => {
+                if (svc?._id) ratingIds.add(String(svc._id));
+              });
+            }
+          });
+        }
+
+        if (ratingIds.size > 0) {
+          const ratingResults = await Promise.all(
+            Array.from(ratingIds).map((id) => authService.getMerchantRatings(id).catch(() => null))
+          );
+          if (!active) return;
+
+          const revMap = new Map();
+          ratingResults.forEach((res) => {
+            const list = Array.isArray(res?.data) ? res.data : [];
+            list.forEach((rev) => {
+              const rid = String(rev?._id || "");
+              if (rid && !revMap.has(rid)) revMap.set(rid, rev);
+            });
+          });
+
+          const mergedReviews = Array.from(revMap.values()).sort(
+            (a, b) => new Date(b?.createdAt || 0) - new Date(a?.createdAt || 0)
+          );
+          const total = mergedReviews.length;
+          const sum = mergedReviews.reduce((acc, r) => acc + (Number(r?.rating) || 0), 0);
+          const avg = total > 0 ? Math.round((sum / total) * 10) / 10 : 0;
+
+          setReviews(mergedReviews);
+          setRatingSummary({ averageRating: avg, totalReviews: total });
+        }
       } catch (err) {
         console.error("Vendor dashboard load error:", err);
       } finally {
@@ -405,6 +446,123 @@ export default function VendorDashboardPage() {
                     </div>
                   )}
                 </div>
+              </div>
+            </div>
+
+            {/* Customer Reviews & Ratings */}
+            <div className="col-lg-12 mt-4">
+              <div className="user-profile-card">
+                <div className="user-profile-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <div>
+                    <h4 className="user-profile-card-title mb-0">Customer Reviews &amp; Ratings</h4>
+                    <p className="text-muted small mb-0">
+                      Feedback and star ratings received from event hosts &amp; guests
+                    </p>
+                  </div>
+                  <div
+                    className="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill"
+                    style={{ background: "#fffbeb", border: "1px solid #fde68a" }}
+                  >
+                    <i className="bi bi-star-fill text-warning"></i>
+                    <span className="fw-bold" style={{ color: "#171925", fontSize: "14px" }}>
+                      {ratingSummary.averageRating.toFixed(1)}
+                    </span>
+                    <span className="text-muted small">
+                      ({ratingSummary.totalReviews} {ratingSummary.totalReviews === 1 ? "review" : "reviews"})
+                    </span>
+                  </div>
+                </div>
+
+                {loading ? (
+                  <div className="text-center py-4 text-muted">Loading reviews...</div>
+                ) : reviews.length === 0 ? (
+                  <div className="text-center py-4 text-muted">
+                    No customer reviews yet.
+                  </div>
+                ) : (
+                  <div className="d-flex flex-column gap-3">
+                    {reviews.map((rev, idx) => {
+                      const rId = rev?._id || `rev-${idx}`;
+                      const reviewerName = rev?.userId?.fullName || "Customer";
+                      const reviewerPic = rev?.userId?.profilePic || "";
+                      const stars = Math.max(0, Math.min(5, Math.round(Number(rev?.rating) || 0)));
+                      const initial = reviewerName.charAt(0).toUpperCase();
+
+                      return (
+                        <div
+                          key={rId}
+                          className="p-3"
+                          style={{
+                            background: "#f8f9fc",
+                            border: "1px solid #e9eaf0",
+                            borderRadius: "14px",
+                          }}
+                        >
+                          <div className="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                            <div className="d-flex align-items-center gap-2">
+                              {reviewerPic ? (
+                                <img
+                                  src={reviewerPic}
+                                  alt={reviewerName}
+                                  style={{
+                                    width: "36px",
+                                    height: "36px",
+                                    borderRadius: "50%",
+                                    objectFit: "cover",
+                                    border: "1px solid #e2e8f0",
+                                  }}
+                                />
+                              ) : (
+                                <div
+                                  className="d-flex align-items-center justify-content-center fw-bold"
+                                  style={{
+                                    width: "36px",
+                                    height: "36px",
+                                    borderRadius: "50%",
+                                    background: "#f0efff",
+                                    color: "#3e56f0",
+                                    fontSize: "14px",
+                                  }}
+                                >
+                                  {initial}
+                                </div>
+                              )}
+                              <div>
+                                <h6 className="fw-bold mb-0" style={{ color: "#171925", fontSize: "14px" }}>
+                                  {reviewerName}
+                                </h6>
+                                <div className="small text-muted" style={{ fontSize: "12px" }}>
+                                  {formatDate(rev?.createdAt)}
+                                </div>
+                              </div>
+                            </div>
+                            <div className="d-flex align-items-center gap-1">
+                              {[1, 2, 3, 4, 5].map((n) => (
+                                <i
+                                  key={n}
+                                  className={`bi ${n <= stars ? "bi-star-fill text-warning" : "bi-star text-muted"}`}
+                                  style={{ fontSize: "13px" }}
+                                ></i>
+                              ))}
+                              <span className="ms-1 fw-semibold small" style={{ color: "#171925" }}>
+                                {Number(rev?.rating || 0).toFixed(1)}
+                              </span>
+                            </div>
+                          </div>
+                          {rev?.comment ? (
+                            <p className="mb-0 text-secondary" style={{ fontSize: "13.5px", lineHeight: 1.5 }}>
+                              {rev.comment}
+                            </p>
+                          ) : (
+                            <p className="mb-0 text-muted fst-italic" style={{ fontSize: "13px" }}>
+                              No written comment provided.
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           </div>

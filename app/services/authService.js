@@ -52,6 +52,8 @@ import {
   deleteMerchantCouponApi,
   getPendingCancelledEventsApi,
   rateMerchantApi,
+  getMerchantRatingsApi,
+  getMerchantRatingSummaryApi,
   getAddressesApi,
   addAddressApi,
 } from "./authApi";
@@ -112,6 +114,8 @@ export {
   deleteMerchantCouponApi,
   getPendingCancelledEventsApi,
   rateMerchantApi,
+  getMerchantRatingsApi,
+  getMerchantRatingSummaryApi,
   getAddressesApi,
   addAddressApi,
 };
@@ -171,6 +175,8 @@ export const authService = {
   deleteMerchantCoupon: deleteMerchantCouponApi,
   getPendingCancelledEvents: getPendingCancelledEventsApi,
   rateMerchant: rateMerchantApi,
+  getMerchantRatings: getMerchantRatingsApi,
+  getMerchantRatingSummary: getMerchantRatingSummaryApi,
   requestDeactivation: requestDeactivationApi,
   requestReactivation: requestReactivationApi,
   getAddresses: getAddressesApi,

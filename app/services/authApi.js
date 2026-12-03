@@ -663,6 +663,22 @@ export const cancelReservationApi = async ({ reservationId, cancelReason }) => {
   });
 };
 
+// Get Merchant Ratings API
+export const getMerchantRatingsApi = async (merchantId) => {
+  const qs = merchantId ? `?merchantId=${encodeURIComponent(merchantId)}` : "";
+  return await apiRequest(`https://eventuna.com/api/merchant/ratings${qs}`, {
+    method: "GET",
+  });
+};
+
+// Get Merchant Rating Summary API
+export const getMerchantRatingSummaryApi = async (merchantId) => {
+  const qs = merchantId ? `?merchantId=${encodeURIComponent(merchantId)}` : "";
+  return await apiRequest(`https://eventuna.com/api/merchant/rating-summary${qs}`, {
+    method: "GET",
+  });
+};
+
 // 12. Get All Users API
 export const getAllUsersApi = async () => {
   return await apiRequest("/auth/all-users", {
@@ -803,6 +819,8 @@ export const authApi = {
   deleteMerchantCoupon: deleteMerchantCouponApi,
   getPendingCancelledEvents: getPendingCancelledEventsApi,
   rateMerchant: rateMerchantApi,
+  getMerchantRatings: getMerchantRatingsApi,
+  getMerchantRatingSummary: getMerchantRatingSummaryApi,
   syncContacts: syncContactsApi,
   getAllUsers: getAllUsersApi,
   getAddresses: getAddressesApi,

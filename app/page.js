@@ -7,9 +7,11 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import VendorSidebar from "./components/VendorSidebar";
 import { authService } from "./services/authService";
+import { useLanguage } from "./context/LanguageContext";
 
 export default function VendorDashboardPage() {
   const router = useRouter();
+  const { isArabic, t } = useLanguage();
   const [profile, setProfile] = useState(null);
   const [servicesCount, setServicesCount] = useState(0);
   const [events, setEvents] = useState([]);
@@ -454,9 +456,9 @@ export default function VendorDashboardPage() {
               <div className="user-profile-card">
                 <div className="user-profile-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                   <div>
-                    <h4 className="user-profile-card-title mb-0">Customer Reviews &amp; Ratings</h4>
+                    <h4 className="user-profile-card-title mb-0">{t("reviews.title", "Customer Reviews & Ratings")}</h4>
                     <p className="text-muted small mb-0">
-                      Feedback and star ratings received from event hosts &amp; guests
+                      {t("reviews.subtitle", "Feedback and star ratings received from event hosts & guests")}
                     </p>
                   </div>
                   <div className="d-flex align-items-center gap-3 flex-wrap">
@@ -469,26 +471,29 @@ export default function VendorDashboardPage() {
                         {ratingSummary.averageRating.toFixed(1)}
                       </span>
                       <span className="text-muted small">
-                        ({ratingSummary.totalReviews} {ratingSummary.totalReviews === 1 ? "review" : "reviews"})
+                        ({ratingSummary.totalReviews}{" "}
+                        {ratingSummary.totalReviews === 1
+                          ? t("reviews.reviewSingular", "review")
+                          : t("reviews.reviewPlural", "reviews")})
                       </span>
                     </div>
                     <Link href="/reviews" className="view-all text-decoration-none fw-semibold" style={{ fontSize: "13.5px" }}>
-                      See All <i className="bi bi-arrow-right ms-1"></i>
+                      {t("reviews.seeAll", "See All")} <i className={`bi ${isArabic ? "bi-arrow-left" : "bi-arrow-right"} ms-1`}></i>
                     </Link>
                   </div>
                 </div>
 
                 {loading ? (
-                  <div className="text-center py-4 text-muted">Loading reviews...</div>
+                  <div className="text-center py-4 text-muted">{t("reviews.loading", "Loading reviews...")}</div>
                 ) : reviews.length === 0 ? (
                   <div className="text-center py-4 text-muted">
-                    No customer reviews yet.
+                    {t("reviews.empty", "No customer reviews yet.")}
                   </div>
                 ) : (
                   <div className="d-flex flex-column gap-3">
                     {reviews.slice(0, 5).map((rev, idx) => {
                       const rId = rev?._id || `rev-${idx}`;
-                      const reviewerName = rev?.userId?.fullName || "Customer";
+                      const reviewerName = rev?.userId?.fullName || t("reviews.customerFallback", "Customer");
                       const reviewerPic = rev?.userId?.profilePic || "";
                       const stars = Math.max(0, Math.min(5, Math.round(Number(rev?.rating) || 0)));
                       const initial = reviewerName.charAt(0).toUpperCase();
@@ -560,7 +565,7 @@ export default function VendorDashboardPage() {
                             </p>
                           ) : (
                             <p className="mb-0 text-muted fst-italic" style={{ fontSize: "13px" }}>
-                              No written comment provided.
+                              {t("reviews.noComment", "No written comment provided.")}
                             </p>
                           )}
                         </div>

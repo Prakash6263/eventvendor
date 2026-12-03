@@ -17,6 +17,22 @@ const TRANSLATIONS = {
     "side.reservationList": "Reservation list",
     "side.notifications": "Notifications",
     "side.changePassword": "Change Password",
+    "side.deleteAccount": "Delete Account",
+    "reviews.title": "Customer Reviews & Ratings",
+    "reviews.allTitle": "All Customer Reviews & Ratings",
+    "reviews.subtitle": "Feedback and star ratings received from event hosts & guests",
+    "reviews.allSubtitle": "Complete feedback history received from event hosts & guests",
+    "reviews.seeAll": "See All",
+    "reviews.backToDashboard": "Back to Dashboard",
+    "reviews.reviewSingular": "review",
+    "reviews.reviewPlural": "reviews",
+    "reviews.loading": "Loading reviews...",
+    "reviews.loadingAll": "Loading all reviews...",
+    "reviews.empty": "No customer reviews yet.",
+    "reviews.emptyFilter": "No reviews match this star rating.",
+    "reviews.noComment": "No written comment provided.",
+    "reviews.allFilter": "All",
+    "reviews.customerFallback": "Customer",
   },
   ar: {
     "nav.home": "الرئيسية",
@@ -32,6 +48,22 @@ const TRANSLATIONS = {
     "side.reservationList": "قائمة الحجوزات",
     "side.notifications": "الإشعارات",
     "side.changePassword": "تغيير كلمة المرور",
+    "side.deleteAccount": "حذف الحساب",
+    "reviews.title": "تقييمات ومراجعات العملاء",
+    "reviews.allTitle": "جميع تقييمات ومراجعات العملاء",
+    "reviews.subtitle": "التقييمات والملاحظات المستلمة من منظمي الفعاليات والضيوف",
+    "reviews.allSubtitle": "سجل التقييمات والملاحظات الكامل من منظمي الفعاليات والضيوف",
+    "reviews.seeAll": "عرض الكل",
+    "reviews.backToDashboard": "العودة إلى لوحة التحكم",
+    "reviews.reviewSingular": "تقييم",
+    "reviews.reviewPlural": "تقييمات",
+    "reviews.loading": "جاري تحميل التقييمات...",
+    "reviews.loadingAll": "جاري تحميل جميع التقييمات...",
+    "reviews.empty": "لا توجد تقييمات من العملاء بعد.",
+    "reviews.emptyFilter": "لا توجد تقييمات تطابق هذا التصنيف.",
+    "reviews.noComment": "لم يتم كتابة تعليق.",
+    "reviews.allFilter": "الكل",
+    "reviews.customerFallback": "عميل",
   },
 };
 
@@ -90,3 +122,4 @@ export function LanguageProvider({ children }) {
 export function useLanguage() {
   return useContext(LanguageContext);
 }
+

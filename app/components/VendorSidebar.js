@@ -374,7 +374,7 @@ export default function VendorSidebar() {
                 color: "#64748b",
               }}
             />
-            <span>Logout</span>
+            <span>{t("nav.logout", "Logout")}</span>
           </a>
         </li>
 
@@ -410,7 +410,7 @@ export default function VendorSidebar() {
             }}
           >
             <i className="fa-regular fa-trash-can" />
-            <span>Delete Account</span>
+            <span>{t("side.deleteAccount", "Delete Account")}</span>
           </button>
         </li>
       </ul>

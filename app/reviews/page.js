@@ -6,8 +6,10 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import VendorSidebar from "../components/VendorSidebar";
 import { authService } from "../services/authService";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function VendorReviewsPage() {
+  const { isArabic, t } = useLanguage();
   const [profile, setProfile] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [ratingSummary, setRatingSummary] = useState({ averageRating: 0, totalReviews: 0 });
@@ -109,12 +111,13 @@ export default function VendorReviewsPage() {
                   <div>
                     <div className="mb-1">
                       <Link href="/" className="text-decoration-none small fw-semibold" style={{ color: "#3e56f0" }}>
-                        <i className="bi bi-arrow-left me-1"></i> Back to Dashboard
+                        <i className={`bi ${isArabic ? "bi-arrow-right" : "bi-arrow-left"} me-1`}></i>{" "}
+                        {t("reviews.backToDashboard", "Back to Dashboard")}
                       </Link>
                     </div>
-                    <h4 className="user-profile-card-title mb-0">All Customer Reviews &amp; Ratings</h4>
+                    <h4 className="user-profile-card-title mb-0">{t("reviews.allTitle", "All Customer Reviews & Ratings")}</h4>
                     <p className="text-muted small mb-0">
-                      Complete feedback history received from event hosts &amp; guests
+                      {t("reviews.allSubtitle", "Complete feedback history received from event hosts & guests")}
                     </p>
                   </div>
 
@@ -127,7 +130,10 @@ export default function VendorReviewsPage() {
                       {ratingSummary.averageRating.toFixed(1)}
                     </span>
                     <span className="text-muted small">
-                      ({ratingSummary.totalReviews} {ratingSummary.totalReviews === 1 ? "review" : "reviews"})
+                      ({ratingSummary.totalReviews}{" "}
+                      {ratingSummary.totalReviews === 1
+                        ? t("reviews.reviewSingular", "review")
+                        : t("reviews.reviewPlural", "reviews")})
                     </span>
                   </div>
                 </div>
@@ -150,7 +156,7 @@ export default function VendorReviewsPage() {
                             border: activeFilter ? "1px solid #3e56f0" : "1px solid #e9eaf0",
                           }}
                         >
-                          {f === "all" ? `All (${reviews.length})` : `${f} ★`}
+                          {f === "all" ? `${t("reviews.allFilter", "All")} (${reviews.length})` : `${f} ★`}
                         </button>
                       );
                     })}
@@ -158,16 +164,18 @@ export default function VendorReviewsPage() {
                 )}
 
                 {loading ? (
-                  <div className="text-center py-5 text-muted">Loading all reviews...</div>
+                  <div className="text-center py-5 text-muted">{t("reviews.loadingAll", "Loading all reviews...")}</div>
                 ) : filteredReviews.length === 0 ? (
                   <div className="text-center py-5 text-muted">
-                    {reviews.length === 0 ? "No customer reviews yet." : "No reviews match this star rating."}
+                    {reviews.length === 0
+                      ? t("reviews.empty", "No customer reviews yet.")
+                      : t("reviews.emptyFilter", "No reviews match this star rating.")}
                   </div>
                 ) : (
                   <div className="d-flex flex-column gap-3">
                     {filteredReviews.map((rev, idx) => {
                       const rId = rev?._id || `rev-${idx}`;
-                      const reviewerName = rev?.userId?.fullName || "Customer";
+                      const reviewerName = rev?.userId?.fullName || t("reviews.customerFallback", "Customer");
                       const reviewerPic = rev?.userId?.profilePic || "";
                       const stars = Math.max(0, Math.min(5, Math.round(Number(rev?.rating) || 0)));
                       const initial = reviewerName.charAt(0).toUpperCase();
@@ -239,7 +247,7 @@ export default function VendorReviewsPage() {
                             </p>
                           ) : (
                             <p className="mb-0 text-muted fst-italic" style={{ fontSize: "13px" }}>
-                              No written comment provided.
+                              {t("reviews.noComment", "No written comment provided.")}
                             </p>
                           )}
                         </div>
@@ -256,3 +264,4 @@ export default function VendorReviewsPage() {
     </>
   );
 }
+

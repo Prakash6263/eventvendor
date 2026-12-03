@@ -111,7 +111,7 @@ export default function VendorReviewsPage() {
                   <div>
                     <div className="mb-1">
                       <Link href="/" className="text-decoration-none small fw-semibold" style={{ color: "#3e56f0" }}>
-                        <i className={`bi ${isArabic ? "bi-arrow-right" : "bi-arrow-left"} me-1`}></i>{" "}
+                        <i className="bi bi-arrow-left me-1"></i>{" "}
                         {t("reviews.backToDashboard", "Back to Dashboard")}
                       </Link>
                     </div>

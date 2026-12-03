@@ -406,7 +406,7 @@ export default function VendorDashboardPage() {
                       className="view-all text-decoration-none d-inline-flex align-items-center gap-1"
                     >
                       <span>{t("dash.viewAll", "View All")}</span>
-                      <i className={`bi ${isArabic ? "bi-arrow-left" : "bi-arrow-right"}`}></i>
+                      <i className="bi bi-arrow-right"></i>
                     </Link>
                   </div>
 
@@ -501,7 +501,7 @@ export default function VendorDashboardPage() {
                       </span>
                     </div>
                     <Link href="/reviews" className="view-all text-decoration-none fw-semibold" style={{ fontSize: "13.5px" }}>
-                      {t("reviews.seeAll", "See All")} <i className={`bi ${isArabic ? "bi-arrow-left" : "bi-arrow-right"} ms-1`}></i>
+                      {t("reviews.seeAll", "See All")} <i className="bi bi-arrow-right ms-1"></i>
                     </Link>
                   </div>
                 </div>

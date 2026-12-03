@@ -144,10 +144,29 @@ export default function VendorDashboardPage() {
   };
 
   const formatDate = (val) => {
-    if (!val) return "Date TBD";
+    if (!val) return t("dash.dateTbd", "Date TBD");
     const d = parseEventDate(val);
     if (!d) return String(val);
-    return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    return d.toLocaleDateString(isArabic ? "ar-EG" : "en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
+  const formatStatusLabel = (raw) => {
+    const key = String(raw || "pending").toLowerCase();
+    const map = {
+      confirmed: t("status.confirmed", "Confirmed"),
+      active: t("status.active", "Active"),
+      pending: t("status.pending", "Pending"),
+      accepted: t("status.accepted", "Accepted"),
+      rejected: t("status.rejected", "Rejected"),
+      cancelled: t("status.cancelled", "Cancelled"),
+      canceled: t("status.cancelled", "Cancelled"),
+      completed: t("status.completed", "Completed"),
+    };
+    return map[key] || raw;
   };
 
   const todayStart = (() => {
@@ -363,13 +382,13 @@ export default function VendorDashboardPage() {
                                 >
                                   {title}
                                 </h6>
-                                <div className="small text-muted mb-1">
-                                  <i className="bi bi-calendar3 text-primary me-2"></i>
-                                  {formatDate(ev.eventDate || ev.date)}
+                                <div className="small text-muted mb-1 d-flex align-items-center gap-2">
+                                  <i className="bi bi-calendar3 text-primary flex-shrink-0"></i>
+                                  <span>{formatDate(ev.eventDate || ev.date)}</span>
                                 </div>
-                                <div className="small text-muted text-truncate">
-                                  <i className="bi bi-geo-alt text-primary me-2"></i>
-                                  {venue}
+                                <div className="small text-muted text-truncate d-flex align-items-center gap-2">
+                                  <i className="bi bi-geo-alt text-primary flex-shrink-0"></i>
+                                  <span className="text-truncate">{venue}</span>
                                 </div>
                               </div>
                             </div>
@@ -381,16 +400,20 @@ export default function VendorDashboardPage() {
 
                   {/* Recent Reservation Requests */}
                   <div className="section-header">
-                    <h4>Recent Booking Requests</h4>
-                    <Link href="/reservation-list" className="view-all text-decoration-none">
-                      View All <i className="bi bi-arrow-right ms-1"></i>
+                    <h4>{t("dash.recentBookings", "Recent Booking Requests")}</h4>
+                    <Link
+                      href="/reservation-list"
+                      className="view-all text-decoration-none d-inline-flex align-items-center gap-1"
+                    >
+                      <span>{t("dash.viewAll", "View All")}</span>
+                      <i className={`bi ${isArabic ? "bi-arrow-left" : "bi-arrow-right"}`}></i>
                     </Link>
                   </div>
 
                   {displayReservations.length === 0 ? (
                     <div className="content-card text-center py-4">
                       <i className="bi bi-inbox text-muted" style={{ fontSize: "30px", opacity: 0.55 }}></i>
-                      <p className="small text-muted mb-0 mt-2">No reservation requests yet</p>
+                      <p className="small text-muted mb-0 mt-2">{t("dash.noBookings", "No reservation requests yet")}</p>
                     </div>
                   ) : (
                     <div className="d-flex flex-column gap-2">
@@ -417,9 +440,9 @@ export default function VendorDashboardPage() {
                               <h6 className="fw-bold mb-1" style={{ color: "#171925", fontSize: "14.5px" }}>
                                 {evTitle}
                               </h6>
-                              <div className="small text-muted">
-                                <i className="bi bi-calendar3 text-primary me-2"></i>
-                                {formatDate(req.eventDate || req.eventId?.eventDate || req.createdAt)}
+                              <div className="small text-muted d-flex align-items-center gap-2">
+                                <i className="bi bi-calendar3 text-primary flex-shrink-0"></i>
+                                <span>{formatDate(req.eventDate || req.eventId?.eventDate || req.createdAt)}</span>
                               </div>
                             </div>
                             <div className="d-flex align-items-center gap-2">
@@ -431,7 +454,7 @@ export default function VendorDashboardPage() {
                                   color: isOk ? "#15803d" : isBad ? "#dc2626" : "#3e56f0",
                                 }}
                               >
-                                {st}
+                                {formatStatusLabel(st)}
                               </span>
                               <button
                                 type="button"
@@ -439,7 +462,7 @@ export default function VendorDashboardPage() {
                                 className="btn btn-sm btn-primary px-3"
                                 style={{ borderRadius: "8px", fontSize: "12px" }}
                               >
-                                View
+                                {t("dash.view", "View")}
                               </button>
                             </div>
                           </div>

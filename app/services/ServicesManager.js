@@ -2791,15 +2791,20 @@ export default function ServicesManager() {
                     )}
                   </div>
 
-                  <div style={{ display: "flex", gap: "10px", maxWidth: "480px", marginBottom: "28px" }}>
+                  <div className="d-flex flex-column flex-sm-row gap-2 mb-4" style={{ maxWidth: "480px" }}>
                     <input
                       type="text"
                       placeholder="New category name (e.g. Appetizers)"
                       value={newCatName}
                       onChange={(e) => setNewCatName(e.target.value)}
-                      style={{ flex: 1, padding: "10px 14px", border: "1px solid #cbd5e1", borderRadius: "10px" }}
+                      style={{ flex: 1, minWidth: 0, padding: "10px 14px", border: "1px solid #cbd5e1", borderRadius: "10px", fontSize: "13.5px" }}
                     />
-                    <button className={styles.primaryBtn} onClick={handleAddCategory} disabled={saving}>
+                    <button
+                      className={styles.primaryBtn}
+                      style={{ whiteSpace: "nowrap", justifyContent: "center" }}
+                      onClick={handleAddCategory}
+                      disabled={saving}
+                    >
                       <span>+ Add Category</span>
                     </button>
                   </div>

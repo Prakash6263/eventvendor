@@ -12,6 +12,7 @@ import {
   resolveCustomer,
   resolveProducts,
   buildListItemHtml,
+  getBookingStatusGroup,
   buildBookingRequestCardHtml
 } from "../utils/reservationHelpers";
 import { authService } from "../services/authService";
@@ -73,17 +74,67 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
         return;
       }
 
+      const statusRank = { new_request: 0, confirmed: 1, other: 2, cancelled: 3 };
+      const sortedData = [...data].sort((a, b) => {
+        const ra = statusRank[getBookingStatusGroup(a?.status)] ?? 2;
+        const rb = statusRank[getBookingStatusGroup(b?.status)] ?? 2;
+        if (ra !== rb) return ra - rb;
+        return new Date(b?.createdAt || b?.date || 0) - new Date(a?.createdAt || a?.date || 0);
+      });
+
+      const counts = sortedData.reduce(
+        (acc, it) => {
+          const g = getBookingStatusGroup(it?.status);
+          acc[g] = (acc[g] || 0) + 1;
+          return acc;
+        },
+        { new_request: 0, confirmed: 0, cancelled: 0 }
+      );
+
       mainCard.innerHTML = `
-        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
           <div>
             <h4 class="fw-bold m-0" style="font-size:22px; color:#0c1b33;">Booking Request</h4>
             <small class="text-muted">Manage your event service bookings and customer orders</small>
           </div>
-          <input type="text" id="resSearchInput" class="form-control form-control-sm rounded-pill px-3 py-1.5" placeholder="Search Bookings..." style="max-width:220px;" oninput="(function(v){document.querySelectorAll('#reservationListContainer > div').forEach(function(el){var t=el.textContent.toLowerCase();el.style.display=t.includes(v.toLowerCase())?'block':'none';});})(this.value)" />
+          <input type="text" id="resSearchInput" class="form-control form-control-sm rounded-pill px-3 py-1.5" placeholder="Search Bookings..." style="max-width:220px;" />
+        </div>
+        <div id="resStatusFilters" class="d-flex flex-wrap align-items-center gap-2 mb-3">
+          <button type="button" data-filter="all" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#3e56f0; color:#fff; border:1px solid #3e56f0;">All (${sortedData.length})</button>
+          <button type="button" data-filter="new_request" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#fffbeb; color:#b45309; border:1px solid #fde68a;">New Request (${counts.new_request})</button>
+          <button type="button" data-filter="confirmed" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0;">Confirmed You (${counts.confirmed})</button>
+          <button type="button" data-filter="cancelled" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#fef2f2; color:#dc2626; border:1px solid #fecaca;">Cancelled (${counts.cancelled})</button>
         </div>
         <div id="reservationListContainer">
-          ${data.map((item, idx) => buildBookingRequestCardHtml(item, idx, allEvents)).join("")}
+          ${sortedData.map((item, idx) => buildBookingRequestCardHtml(item, idx, allEvents)).join("")}
         </div>`;
+
+      let activeStatusFilter = "all";
+      const applyReservationFilters = () => {
+        const q = (document.getElementById("resSearchInput")?.value || "").toLowerCase().trim();
+        document.querySelectorAll("#reservationListContainer > div").forEach((el) => {
+          const matchesText = !q || el.textContent.toLowerCase().includes(q);
+          const matchesStatus =
+            activeStatusFilter === "all" || el.getAttribute("data-status-group") === activeStatusFilter;
+          el.style.display = matchesText && matchesStatus ? "block" : "none";
+        });
+      };
+
+      const searchEl = document.getElementById("resSearchInput");
+      if (searchEl) searchEl.addEventListener("input", applyReservationFilters);
+
+      document.querySelectorAll("#resStatusFilters button[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeStatusFilter = btn.getAttribute("data-filter") || "all";
+          document.querySelectorAll("#resStatusFilters button[data-filter]").forEach((b) => {
+            const isSel = b.getAttribute("data-filter") === activeStatusFilter;
+            b.style.outline = isSel ? "2px solid #3e56f0" : "none";
+            b.style.outlineOffset = isSel ? "1px" : "0";
+            b.style.opacity = isSel ? "1" : "0.75";
+          });
+          applyReservationFilters();
+        });
+      });
     }
   }
 

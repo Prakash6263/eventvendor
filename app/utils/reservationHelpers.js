@@ -76,8 +76,18 @@ export const getIosStatusBadge = (status) => {
   `;
 };
 
+// ── Status group helper for sorting & filtering ──────────────────────────────
+export const getBookingStatusGroup = (status) => {
+  const s = String(status || "").toLowerCase().trim();
+  if (["requested", "pending", "new", "reservation received"].includes(s)) return "new_request";
+  if (["confirmed", "accepted", "accept", "activated", "active", "done"].includes(s)) return "confirmed";
+  if (["cancelled", "rejected", "decline", "declined"].includes(s)) return "cancelled";
+  return "other";
+};
+
 // ── Booking Request Card for /reservation-list (Matches iOS "Booking Request" Screen)
 export const buildBookingRequestCardHtml = (item, idx, allEvents = []) => {
+  const statusGroup = getBookingStatusGroup(item.status);
   const event = resolveItemEvent(item, allEvents);
   const location = resolveItemLocation(item, event);
   const eventImg = getEventImg(event.image || item.image);
@@ -106,7 +116,7 @@ export const buildBookingRequestCardHtml = (item, idx, allEvents = []) => {
     : "background:#f1f5f9; color:#475569; border:1px solid #e2e8f0;";
 
   return `
-    <div class="modern-card p-3 mb-3 bg-white border rounded-4 shadow-xs" style="transition: all 0.2s ease;">
+    <div class="modern-card p-3 mb-3 bg-white border rounded-4 shadow-xs" data-status-group="${statusGroup}" style="transition: all 0.2s ease;">
       <div class="d-flex align-items-start gap-3 mb-3">
         <div class="card-image-wrap flex-shrink-0" style="width:68px; height:68px; border-radius:14px; overflow:hidden; background:#f1f5f9; border:1px solid #e2e8f0;">
           <img src="${eventImg}" alt="${eventTitle}" style="width:100%; height:100%; object-fit:cover;" onError="this.onerror=null;this.src='${EVENT_DEFAULT_SVG}';" />

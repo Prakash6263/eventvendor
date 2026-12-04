@@ -278,6 +278,7 @@ export default function VendorHtmlPage({ markup }) {
       setSidebarHost(null);
       return;
     }
+    sidebarCol.classList.add("d-none", "d-lg-block", "vendor-sidebar-desktop-only");
 
     const mountNode = document.createElement("div");
     sidebarCol.innerHTML = "";

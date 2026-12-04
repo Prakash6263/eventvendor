@@ -1005,8 +1005,17 @@ textarea,
   }
   .event-dt-block .col-lg-3,
   .user-profile-wrapper .col-lg-3,
-  .vendor-sidebar-desktop-only {
+  .vendor-sidebar-desktop-only,
+  .vendor-portal-sidebar {
     display: none !important;
+  }
+  .vendor-portal-body {
+    padding-top: 68px !important;
+    overflow: visible !important;
+  }
+  .vendor-portal-main {
+    padding: 16px 14px 80px 14px !important;
+    overflow: visible !important;
   }
 }
 

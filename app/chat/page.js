@@ -228,7 +228,7 @@ function VendorChatContent() {
   return (
     <>
       <Header />
-      <div className="wrapper" style={{ paddingTop: "88px", paddingBottom: "48px", background: "#f7f8fc", minHeight: "calc(100vh - 80px)" }}>
+      <div className="user-profile-wrapper" style={{ background: "#f7f8fc", minHeight: "calc(100vh - 80px)" }}>
         <div className="container">
           <div className="row g-4">
             <div className="col-lg-3">
@@ -238,15 +238,15 @@ function VendorChatContent() {
             <div className="col-lg-9">
               <div
                 className="bg-white rounded-4 border shadow-sm overflow-hidden d-flex flex-column"
-                style={{ borderColor: "#e9eaf0", height: "620px" }}
+                style={{ borderColor: "#e9eaf0", height: "min(620px, calc(100vh - 165px))", minHeight: "420px" }}
               >
                 {/* Chat Header */}
-                <div className="px-4 py-3 border-bottom bg-white d-flex align-items-center justify-content-between gap-3">
-                  <div className="d-flex align-items-center gap-3 overflow-hidden">
+                <div className="px-3 px-sm-4 py-3 border-bottom bg-white d-flex align-items-center justify-content-between gap-2">
+                  <div className="d-flex align-items-center gap-2 gap-sm-3 overflow-hidden">
                     <button
                       type="button"
                       onClick={() => router.push("/reservation-list")}
-                      className="btn btn-sm btn-light border rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5 text-secondary"
+                      className="btn btn-sm btn-light border rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-2 text-secondary flex-shrink-0"
                       style={{ fontSize: "13px" }}
                     >
                       <i className="fa-solid fa-arrow-left"></i>

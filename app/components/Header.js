@@ -107,44 +107,31 @@ export default function Header() {
               </div>
               <div className="offcanvas-body px-3 py-3">
                 <ul className="navbar-nav justify-content-end flex-grow-1 pe_5 gap-1">
-                  <li className="nav-item">
+                  <li className="nav-item d-none d-lg-block">
                     <Link
                       className={`nav-link d-flex align-items-center gap-2 rounded-3 px-2 px-lg-0 ${isActive("/") ? "active fw-semibold" : ""}`}
                       href="/"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      <i className="fa-solid fa-house d-lg-none text-primary" style={{ width: "20px", textAlign: "center" }}></i>
                       <span>{t("nav.home")}</span>
                     </Link>
                   </li>
-                  <li className="nav-item">
+                  <li className="nav-item d-none d-lg-block">
                     <Link
                       className={`nav-link d-flex align-items-center gap-2 rounded-3 px-2 px-lg-0 ${isActive("/all-events") ? "active fw-semibold" : ""}`}
                       href="/all-events"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      <i className="fa-solid fa-layer-group d-lg-none text-primary" style={{ width: "20px", textAlign: "center" }}></i>
                       <span>{t("nav.upcoming")}</span>
                     </Link>
                   </li>
-                  <li className="nav-item">
+                  <li className="nav-item d-none d-lg-block">
                     <Link
                       className={`nav-link d-flex align-items-center gap-2 rounded-3 px-2 px-lg-0 ${isActive("/reservation-list") ? "active fw-semibold" : ""}`}
                       href="/reservation-list"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      <i className="fa-solid fa-calendar-check d-lg-none text-primary" style={{ width: "20px", textAlign: "center" }}></i>
                       <span>{t("nav.reservations")}</span>
-                    </Link>
-                  </li>
-                  <li className="nav-item d-lg-none mt-2 pt-2 border-top">
-                    <Link
-                      className={`nav-link d-flex align-items-center gap-2 rounded-3 px-2 ${isActive("/vendor-profile") ? "active fw-semibold" : ""}`}
-                      href="/vendor-profile"
-                      onClick={() => setOffcanvasOpen(false)}
-                    >
-                      <i className="fa-solid fa-user text-primary" style={{ width: "20px", textAlign: "center" }}></i>
-                      <span>{t("side.profile")}</span>
                     </Link>
                   </li>
                   <li className="nav-item d-lg-none">
@@ -207,7 +194,7 @@ export default function Header() {
                   </li>
                 </ul>
               </div>
-              <div className="offcanvas-footer border-top p-3 d-lg-none">
+              <div className="offcanvas-footer border-top p-3 d-lg-none" style={{ paddingBottom: "82px" }}>
                 {isLoggedIn && (
                   <button
                     type="button"

@@ -1733,16 +1733,23 @@ export default function ServicesManager() {
       ───────────────────────────────────────────────────────────── */}
       {viewMode === "select" && (
         <div className={styles.selectionViewContainer}>
-          <div className={styles.selectionHeaderBar}>
+          <div
+            className={styles.selectionHeaderBar}
+            style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px" }}
+          >
             {merchantServices.length > 0 ? (
-              <button className={styles.secondaryBtn} onClick={() => setViewMode("list")}>
-                <FaArrowLeft size={13} />
-                <span>Back to My Services</span>
+              <button
+                className={styles.secondaryBtn}
+                style={{ whiteSpace: "nowrap", padding: "8px 14px", fontSize: "13px", display: "inline-flex", alignItems: "center", gap: "6px" }}
+                onClick={() => setViewMode("list")}
+              >
+                <FaArrowLeft size={12} />
+                <span>Back</span>
               </button>
             ) : (
               <div />
             )}
-            <div className={styles.selectionBadge}>
+            <div className={styles.selectionBadge} style={{ whiteSpace: "nowrap", fontSize: "12px", padding: "6px 12px" }}>
               <span>Step 1: Choose Service Category</span>
             </div>
           </div>

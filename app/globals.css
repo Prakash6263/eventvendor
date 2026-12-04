@@ -991,5 +991,9 @@ textarea,
   body {
     padding-bottom: 72px;
   }
+  .user-profile-wrapper .col-lg-3,
+  .vendor-sidebar-desktop-only {
+    display: none !important;
+  }
 }
 

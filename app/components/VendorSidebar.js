@@ -141,7 +141,7 @@ export default function VendorSidebar() {
 
   return (
     <div
-      className="d-none d-lg-block"
+      className="d-none d-lg-block vendor-sidebar-desktop-only"
       style={{
         background: "#ffffff",
         borderRadius: "16px",

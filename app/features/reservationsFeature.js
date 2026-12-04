@@ -58,7 +58,8 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
   if (path === "/reservation-list") {
     const mainCard = document.querySelector(".col-lg-9 .content-card, .user-profile-wrapper .content-card");
     if (mainCard) {
-      if (!data || data.length === 0) {
+      const bookingRequestData = (data || []).filter((it) => Boolean(it?.isBookingRequest));
+      if (bookingRequestData.length === 0) {
         mainCard.innerHTML = `
           <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
             <div>
@@ -75,7 +76,7 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
       }
 
       const statusRank = { new_request: 0, confirmed: 1, other: 2, cancelled: 3 };
-      const sortedData = [...data].sort((a, b) => {
+      const sortedData = [...bookingRequestData].sort((a, b) => {
         const ra = statusRank[getBookingStatusGroup(a?.status)] ?? 2;
         const rb = statusRank[getBookingStatusGroup(b?.status)] ?? 2;
         if (ra !== rb) return ra - rb;

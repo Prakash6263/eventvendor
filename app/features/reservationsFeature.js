@@ -431,27 +431,40 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
       </div>
 
       <!-- Event QR Code -->
-      <div class="mb-4">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-          <h6 class="fw-bold text-dark m-0" style="font-size:15px;">Event QR Code:</h6>
-          <button type="button" id="printQrBtn" class="btn btn-sm btn-primary rounded-pill px-3 py-1.5 fw-semibold" style="background:#5b6ef5; border:none;">
-            Print
+      <div class="p-3 p-sm-4 mb-3 rounded-4" style="background:#f8fafc; border:1px solid #e9eaf0;">
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <span class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width:34px; height:34px; background:#f0efff; color:#3e56f0;">
+              <i class="bi bi-qr-code-scan" style="font-size:16px;"></i>
+            </span>
+            <div>
+              <h6 class="fw-bold text-dark m-0" style="font-size:14.5px;">Event QR Code</h6>
+              <small class="text-muted" style="font-size:11.5px;">Scan or print for check-in</small>
+            </div>
+          </div>
+          <button type="button" id="printQrBtn" class="btn btn-sm btn-primary rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5 flex-shrink-0" style="background:#3e56f0; border:none; font-size:12.5px;">
+            <i class="bi bi-printer"></i>
+            <span>Print</span>
           </button>
         </div>
         ${qrCodeSrc ? `
-          <div class="text-center p-3 bg-white rounded-3 border w-100 shadow-xs" style="max-width:320px; margin:0 auto; display:block !important;">
-            <img id="qrCodeImage" src="${qrCodeSrc.startsWith('http') || qrCodeSrc.startsWith('data:') ? qrCodeSrc : `data:image/png;base64,${qrCodeSrc}`}" alt="Event QR Code" style="width:100%; max-width:260px; height:auto; display:block; margin:0 auto;" />
+          <div class="text-center p-3 bg-white rounded-4 border shadow-xs mx-auto" style="max-width:220px; border-color:#e2e8f0 !important;">
+            <img id="qrCodeImage" src="${qrCodeSrc.startsWith('http') || qrCodeSrc.startsWith('data:') ? qrCodeSrc : `data:image/png;base64,${qrCodeSrc}`}" alt="Event QR Code" style="width:100%; max-width:186px; height:auto; display:block; margin:0 auto;" />
           </div>
         ` : `
-          <p class="text-muted small">QR code not available.</p>
+          <p class="text-muted small text-center mb-0 py-2">QR code not available.</p>
         `}
       </div>
 
       <!-- Payment Status -->
-      <div class="text-center py-3 my-2">
-        <span class="fw-bold fs-6" style="color: ${isPaymentDone || (isTableReservation && normalizedStatus === "active") ? '#16a34a' : '#d97706'};">
-          ${paymentLabel}
-        </span>
+      <div class="mb-2">
+        <div
+          class="d-flex align-items-center justify-content-center gap-2 rounded-3 px-3 py-2 fw-semibold"
+          style="font-size:13.5px; background:${isPaymentDone || (isTableReservation && normalizedStatus === "active") ? '#ecfdf5' : '#fffbeb'}; color:${isPaymentDone || (isTableReservation && normalizedStatus === "active") ? '#15803d' : '#b45309'}; border:1px solid ${isPaymentDone || (isTableReservation && normalizedStatus === "active") ? '#bbf7d0' : '#fde68a'};"
+        >
+          <i class="bi ${isPaymentDone || (isTableReservation && normalizedStatus === "active") ? 'bi-check-circle-fill' : 'bi-clock-fill'}"></i>
+          <span>${paymentLabel}</span>
+        </div>
       </div>
 
       <!-- Action Buttons for Pending/Requested Bookings -->

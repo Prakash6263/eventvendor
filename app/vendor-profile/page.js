@@ -254,7 +254,7 @@ export default function VendorProfilePage() {
                           </div>
                         </div>
 
-                        <div className="d-flex flex-wrap align-items-center gap-3 mt-4 pt-3 border-top">
+                        <div className="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-sm-between gap-2 mt-4 pt-3 border-top">
                           <button
                             type="submit"
                             className="btn btn-primary px-4 fw-semibold"
@@ -266,7 +266,7 @@ export default function VendorProfilePage() {
                           <button
                             type="button"
                             onClick={handleDeleteAccount}
-                            className="btn btn-outline-danger px-3 fw-semibold"
+                            className="btn btn-outline-danger px-3 fw-semibold d-inline-flex align-items-center justify-content-center"
                             style={{ height: "44px", borderRadius: "10px" }}
                           >
                             <i className="fa-regular fa-trash-can me-2"></i>

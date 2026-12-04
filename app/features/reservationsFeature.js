@@ -105,12 +105,21 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
 
         const filtersEl = document.getElementById("resStatusFilters");
         if (filtersEl) {
-          filtersEl.innerHTML = `
-            <button type="button" data-filter="all" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#3e56f0; color:#fff; border:1px solid #3e56f0;">All (${currentList.length})</button>
-            <button type="button" data-filter="new_request" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#fffbeb; color:#b45309; border:1px solid #fde68a;">New Request (${counts.new_request})</button>
-            <button type="button" data-filter="confirmed" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0;">Confirmed You (${counts.confirmed})</button>
-            <button type="button" data-filter="cancelled" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#fef2f2; color:#dc2626; border:1px solid #fecaca;">Cancelled (${counts.cancelled})</button>
-          `;
+          const filterDefs = [
+            { key: "all", label: `All (${currentList.length})`, dot: "" },
+            { key: "new_request", label: `New Request (${counts.new_request})`, dot: "#f59e0b" },
+            { key: "confirmed", label: `Confirmed (${counts.confirmed})`, dot: "#16a34a" },
+            { key: "cancelled", label: `Cancelled (${counts.cancelled})`, dot: "#ef4444" },
+          ];
+          filtersEl.innerHTML = filterDefs
+            .map(
+              (f) => `
+              <button type="button" data-filter="${f.key}" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1.5 flex-shrink-0" style="font-size:12px; transition:all 0.15s ease;">
+                ${f.dot ? `<span style="width:7px; height:7px; border-radius:50%; background:${f.dot}; display:inline-block;"></span>` : ""}
+                <span>${f.label}</span>
+              </button>`
+            )
+            .join("");
         }
 
         const listEl = document.getElementById("reservationListContainer");
@@ -121,19 +130,22 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
               : currentList.map((item, idx) => buildBookingRequestCardHtml(item, idx, allEvents)).join("");
         }
 
+        const updateFilterStyles = () => {
+          document.querySelectorAll("#resStatusFilters button[data-filter]").forEach((b) => {
+            const isSel = (b.getAttribute("data-filter") || "all") === activeStatusFilter;
+            b.style.background = isSel ? "#3e56f0" : "#f8fafc";
+            b.style.color = isSel ? "#ffffff" : "#475569";
+            b.style.border = isSel ? "1px solid #3e56f0" : "1px solid #e2e8f0";
+            b.style.boxShadow = isSel ? "0 2px 8px rgba(62,86,240,0.22)" : "none";
+          });
+        };
+
+        updateFilterStyles();
+
         document.querySelectorAll("#resStatusFilters button[data-filter]").forEach((btn) => {
-          const isSel = (btn.getAttribute("data-filter") || "all") === activeStatusFilter;
-          btn.style.outline = isSel ? "2px solid #3e56f0" : "none";
-          btn.style.outlineOffset = isSel ? "1px" : "0";
-          btn.style.opacity = isSel ? "1" : "0.75";
           btn.addEventListener("click", () => {
             activeStatusFilter = btn.getAttribute("data-filter") || "all";
-            document.querySelectorAll("#resStatusFilters button[data-filter]").forEach((b) => {
-              const s = (b.getAttribute("data-filter") || "all") === activeStatusFilter;
-              b.style.outline = s ? "2px solid #3e56f0" : "none";
-              b.style.outlineOffset = s ? "1px" : "0";
-              b.style.opacity = s ? "1" : "0.75";
-            });
+            updateFilterStyles();
             applyReservationFilters();
           });
         });
@@ -152,26 +164,26 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
       };
 
       mainCard.innerHTML = `
-        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div class="d-flex justify-content-between align-items-sm-center flex-column flex-sm-row mb-3 gap-2">
           <div>
-            <h4 class="fw-bold m-0" style="font-size:22px; color:#0c1b33;">Reservation List</h4>
+            <h4 class="fw-bold m-0" style="font-size:21px; color:#0c1b33;">Reservation List</h4>
             <small class="text-muted">Manage your event reservations and service booking requests</small>
           </div>
-          <input type="text" id="resSearchInput" class="form-control form-control-sm rounded-pill px-3 py-1.5" placeholder="Search Bookings..." style="max-width:220px;" />
+          <input type="text" id="resSearchInput" class="form-control form-control-sm rounded-pill px-3 py-1.5" placeholder="Search Bookings..." style="width:100%; max-width:240px;" />
         </div>
-        <div id="resSourceTabs" class="d-flex flex-wrap align-items-center gap-2 mb-3 pb-2 border-bottom">
-          <button type="button" data-tab="reservations" class="btn btn-sm rounded-pill px-3 py-1.5 fw-semibold" style="font-size:13px;">Reservations (${sortedReservations.length})</button>
-          <button type="button" data-tab="bookings" class="btn btn-sm rounded-pill px-3 py-1.5 fw-semibold" style="font-size:13px;">Booking Requests (${sortedBookings.length})</button>
+        <div id="resSourceTabs" class="d-inline-flex align-items-center p-1 rounded-pill mb-3 w-100 w-sm-auto" style="background:#f1f5f9; border:1px solid #e2e8f0; gap:4px; max-width:380px;">
+          <button type="button" data-tab="reservations" class="btn btn-sm rounded-pill px-3 py-1.5 fw-semibold flex-fill border-0" style="font-size:12.5px; transition:all 0.15s ease;">Reservations (${sortedReservations.length})</button>
+          <button type="button" data-tab="bookings" class="btn btn-sm rounded-pill px-3 py-1.5 fw-semibold flex-fill border-0" style="font-size:12.5px; transition:all 0.15s ease;">Booking Requests (${sortedBookings.length})</button>
         </div>
-        <div id="resStatusFilters" class="d-flex flex-wrap align-items-center gap-2 mb-3"></div>
+        <div id="resStatusFilters" class="d-flex align-items-center gap-2 mb-3 pb-1" style="overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none;"></div>
         <div id="reservationListContainer"></div>`;
 
       const updateTabStyles = () => {
         document.querySelectorAll("#resSourceTabs button[data-tab]").forEach((btn) => {
           const isSel = btn.getAttribute("data-tab") === activeTab;
-          btn.style.background = isSel ? "#171925" : "#f8f9fc";
-          btn.style.color = isSel ? "#fff" : "#4b5563";
-          btn.style.border = isSel ? "1px solid #171925" : "1px solid #e2e8f0";
+          btn.style.background = isSel ? "#ffffff" : "transparent";
+          btn.style.color = isSel ? "#0f172a" : "#64748b";
+          btn.style.boxShadow = isSel ? "0 1px 4px rgba(15,23,42,0.10)" : "none";
         });
       };
 

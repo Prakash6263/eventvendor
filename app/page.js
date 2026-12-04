@@ -221,7 +221,9 @@ export default function VendorDashboardPage() {
                   {/* Welcome Header */}
                   <div className="welcome-section flex-wrap">
                     <div>
-                      <h2>Welcome back, {firstName} 👋</h2>
+                      <h2 style={{ fontSize: "clamp(1.2rem, 4.6vw, 1.65rem)", lineHeight: 1.25 }}>
+                        Welcome back, {firstName}
+                      </h2>
                       <p>Manage your services, upcoming events, and booking requests in one place.</p>
                     </div>
                     <Link href="/services" className="btn btn-primary">

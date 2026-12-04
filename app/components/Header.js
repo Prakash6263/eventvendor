@@ -90,7 +90,7 @@ export default function Header() {
               tabIndex="-1"
               id="offcanvasNavbar"
               aria-labelledby="offcanvasNavbarLabel"
-              style={{ visibility: offcanvasOpen ? "visible" : "hidden" }}
+              style={{ visibility: offcanvasOpen ? "visible" : "hidden", zIndex: 1055 }}
             >
               <div className="offcanvas-header">
                 <div className="offcanvas-logo" id="offcanvasNavbarLabel">
@@ -105,83 +105,86 @@ export default function Header() {
                   <i className="fa-solid fa-xmark"></i>
                 </button>
               </div>
-              <div className="offcanvas-body">
-                <ul className="navbar-nav justify-content-end flex-grow-1 pe_5">
+              <div className="offcanvas-body px-3 py-3">
+                <ul className="navbar-nav justify-content-end flex-grow-1 pe_5 gap-1">
                   <li className="nav-item">
                     <Link
-                      className={`nav-link ${isActive("/") ? "active" : ""}`}
+                      className={`nav-link d-flex align-items-center gap-2 rounded-3 px-2 px-lg-0 ${isActive("/") ? "active fw-semibold" : ""}`}
                       href="/"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      {t("nav.home")}
+                      <i className="fa-solid fa-house d-lg-none text-primary" style={{ width: "20px", textAlign: "center" }}></i>
+                      <span>{t("nav.home")}</span>
                     </Link>
                   </li>
                   <li className="nav-item">
                     <Link
-                      className={`nav-link ${isActive("/all-events") ? "active" : ""}`}
+                      className={`nav-link d-flex align-items-center gap-2 rounded-3 px-2 px-lg-0 ${isActive("/all-events") ? "active fw-semibold" : ""}`}
                       href="/all-events"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      {t("nav.upcoming")}
+                      <i className="fa-solid fa-layer-group d-lg-none text-primary" style={{ width: "20px", textAlign: "center" }}></i>
+                      <span>{t("nav.upcoming")}</span>
                     </Link>
                   </li>
                   <li className="nav-item">
                     <Link
-                      className={`nav-link ${isActive("/reservation-list") ? "active" : ""}`}
+                      className={`nav-link d-flex align-items-center gap-2 rounded-3 px-2 px-lg-0 ${isActive("/reservation-list") ? "active fw-semibold" : ""}`}
                       href="/reservation-list"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      {t("nav.reservations")}
+                      <i className="fa-solid fa-calendar-check d-lg-none text-primary" style={{ width: "20px", textAlign: "center" }}></i>
+                      <span>{t("nav.reservations")}</span>
                     </Link>
                   </li>
                   <li className="nav-item d-lg-none mt-2 pt-2 border-top">
                     <Link
-                      className={`nav-link ${isActive("/vendor-profile") ? "active" : ""}`}
+                      className={`nav-link d-flex align-items-center gap-2 rounded-3 px-2 ${isActive("/vendor-profile") ? "active fw-semibold" : ""}`}
                       href="/vendor-profile"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      <i className="fa-solid fa-user me-2 text-primary"></i>
-                      {t("side.profile")}
+                      <i className="fa-solid fa-user text-primary" style={{ width: "20px", textAlign: "center" }}></i>
+                      <span>{t("side.profile")}</span>
                     </Link>
                   </li>
                   <li className="nav-item d-lg-none">
                     <Link
-                      className={`nav-link ${isActive("/services") ? "active" : ""}`}
+                      className={`nav-link d-flex align-items-center gap-2 rounded-3 px-2 ${isActive("/services") ? "active fw-semibold" : ""}`}
                       href="/services"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      <i className="fa-solid fa-briefcase me-2 text-primary"></i>
-                      {t("side.services")}
+                      <i className="fa-solid fa-briefcase text-primary" style={{ width: "20px", textAlign: "center" }}></i>
+                      <span>{t("side.services")}</span>
                     </Link>
                   </li>
                   <li className="nav-item d-lg-none">
                     <Link
-                      className={`nav-link ${isActive("/notifications") ? "active" : ""}`}
+                      className={`nav-link d-flex align-items-center gap-2 rounded-3 px-2 ${isActive("/notifications") ? "active fw-semibold" : ""}`}
                       href="/notifications"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      <i className="fa-solid fa-bell me-2 text-primary"></i>
-                      {t("side.notifications")}
+                      <i className="fa-solid fa-bell text-primary" style={{ width: "20px", textAlign: "center" }}></i>
+                      <span>{t("side.notifications")}</span>
                     </Link>
                   </li>
                   <li className="nav-item d-lg-none">
                     <Link
-                      className={`nav-link ${isActive("/reviews") ? "active" : ""}`}
+                      className={`nav-link d-flex align-items-center gap-2 rounded-3 px-2 ${isActive("/reviews") ? "active fw-semibold" : ""}`}
                       href="/reviews"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      <i className="fa-solid fa-star me-2 text-warning"></i>
-                      {t("reviews.title", "Customer Reviews & Ratings")}
+                      <i className="fa-solid fa-star text-warning" style={{ width: "20px", textAlign: "center" }}></i>
+                      <span>{t("reviews.title", "Customer Reviews & Ratings")}</span>
                     </Link>
                   </li>
                   <li className="nav-item d-lg-none">
                     <Link
-                      className={`nav-link ${isActive("/change-password") ? "active" : ""}`}
+                      className={`nav-link d-flex align-items-center gap-2 rounded-3 px-2 ${isActive("/change-password") ? "active fw-semibold" : ""}`}
                       href="/change-password"
                       onClick={() => setOffcanvasOpen(false)}
                     >
-                      <i className="fa-solid fa-key me-2 text-primary"></i>
-                      {t("side.changePassword")}
+                      <i className="fa-solid fa-key text-primary" style={{ width: "20px", textAlign: "center" }}></i>
+                      <span>{t("side.changePassword")}</span>
                     </Link>
                   </li>
                   <li className="nav-item d-lg-none mt-2 pt-2 border-top">
@@ -191,49 +194,36 @@ export default function Header() {
                         toggleLang();
                         setOffcanvasOpen(false);
                       }}
-                      className="nav-link btn btn-link text-start w-100 d-flex align-items-center justify-content-between text-decoration-none"
+                      className="nav-link btn btn-link text-start w-100 d-flex align-items-center justify-content-between text-decoration-none px-2"
                     >
-                      <span>
-                        <i className="fa-solid fa-globe me-2 text-primary"></i>
-                        {lang === "ar" ? "Language: العربية" : "Language: English"}
+                      <span className="d-inline-flex align-items-center gap-2">
+                        <i className="fa-solid fa-globe text-primary" style={{ width: "20px", textAlign: "center" }}></i>
+                        <span>{lang === "ar" ? "Language: العربية" : "Language: English"}</span>
                       </span>
-                      <span className="badge rounded-pill bg-primary-subtle text-primary px-2 py-1" style={{ fontSize: "11px" }}>
+                      <span className="badge rounded-pill bg-primary-subtle text-primary px-2.5 py-1" style={{ fontSize: "11px" }}>
                         {lang === "ar" ? "EN" : "عربي"}
                       </span>
                     </button>
                   </li>
                 </ul>
               </div>
-              <div className="offcanvas-footer">
-                <div className="offcanvas-social">
-                  <h5>Follow Us</h5>
-                  <ul className="social-links">
-                    <li>
-                      <a href="#" className="social-link">
-                        <i className="fab fa-facebook-square"></i>
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="social-link">
-                        <i className="fab fa-instagram"></i>
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="social-link">
-                        <i className="fab fa-twitter"></i>
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="social-link">
-                        <i className="fab fa-linkedin-in"></i>
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="social-link">
-                        <i className="fab fa-youtube"></i>
-                      </a>
-                    </li>
-                  </ul>
+              <div className="offcanvas-footer border-top p-3 d-lg-none">
+                {isLoggedIn && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOffcanvasOpen(false);
+                      handleLogout();
+                    }}
+                    className="btn btn-outline-danger w-100 rounded-3 py-2 fw-semibold d-flex align-items-center justify-content-center gap-2 mb-2"
+                    style={{ fontSize: "13.5px" }}
+                  >
+                    <i className="fa-solid fa-right-from-bracket"></i>
+                    <span>{t("nav.logout", "Logout")}</span>
+                  </button>
+                )}
+                <div className="text-center text-muted" style={{ fontSize: "11.5px" }}>
+                  © 2026 Eventuna
                 </div>
               </div>
             </div>

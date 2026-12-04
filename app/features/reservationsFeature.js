@@ -103,20 +103,25 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
           { new_request: 0, confirmed: 0, cancelled: 0 }
         );
 
-        const filtersEl = document.getElementById("resStatusFilters");
+        const filtersEl = document.getElementById("resStatusDropdown");
+        const filterBtnLabel = document.getElementById("resStatusActiveDot");
+        const filterDefs = [
+          { key: "all", label: `All (${currentList.length})`, dot: "#3e56f0" },
+          { key: "new_request", label: `New Request (${counts.new_request})`, dot: "#f59e0b" },
+          { key: "confirmed", label: `Confirmed (${counts.confirmed})`, dot: "#16a34a" },
+          { key: "cancelled", label: `Cancelled (${counts.cancelled})`, dot: "#ef4444" },
+        ];
+
         if (filtersEl) {
-          const filterDefs = [
-            { key: "all", label: `All (${currentList.length})`, dot: "" },
-            { key: "new_request", label: `New Request (${counts.new_request})`, dot: "#f59e0b" },
-            { key: "confirmed", label: `Confirmed (${counts.confirmed})`, dot: "#16a34a" },
-            { key: "cancelled", label: `Cancelled (${counts.cancelled})`, dot: "#ef4444" },
-          ];
           filtersEl.innerHTML = filterDefs
             .map(
               (f) => `
-              <button type="button" data-filter="${f.key}" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1.5 flex-shrink-0" style="font-size:12px; transition:all 0.15s ease;">
-                ${f.dot ? `<span style="width:7px; height:7px; border-radius:50%; background:${f.dot}; display:inline-block;"></span>` : ""}
-                <span>${f.label}</span>
+              <button type="button" data-filter="${f.key}" class="dropdown-item d-flex align-items-center justify-content-between gap-2 px-3 py-2 rounded-2 border-0 w-100 text-start" style="font-size:13px; background:transparent; cursor:pointer;">
+                <span class="d-inline-flex align-items-center gap-2">
+                  <span style="width:8px; height:8px; border-radius:50%; background:${f.dot}; display:inline-block;"></span>
+                  <span>${f.label}</span>
+                </span>
+                <i class="bi bi-check2 text-primary res-filter-check" style="display:none; font-size:14px;"></i>
               </button>`
             )
             .join("");
@@ -131,22 +136,28 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
         }
 
         const updateFilterStyles = () => {
-          document.querySelectorAll("#resStatusFilters button[data-filter]").forEach((b) => {
+          document.querySelectorAll("#resStatusDropdown button[data-filter]").forEach((b) => {
             const isSel = (b.getAttribute("data-filter") || "all") === activeStatusFilter;
-            b.style.background = isSel ? "#3e56f0" : "#f8fafc";
-            b.style.color = isSel ? "#ffffff" : "#475569";
-            b.style.border = isSel ? "1px solid #3e56f0" : "1px solid #e2e8f0";
-            b.style.boxShadow = isSel ? "0 2px 8px rgba(62,86,240,0.22)" : "none";
+            b.style.background = isSel ? "#f0efff" : "transparent";
+            b.style.color = isSel ? "#3e56f0" : "#1e293b";
+            b.style.fontWeight = isSel ? "600" : "500";
+            const check = b.querySelector(".res-filter-check");
+            if (check) check.style.display = isSel ? "inline-block" : "none";
           });
+          if (filterBtnLabel) {
+            filterBtnLabel.style.display = activeStatusFilter === "all" ? "none" : "inline-block";
+          }
         };
 
         updateFilterStyles();
 
-        document.querySelectorAll("#resStatusFilters button[data-filter]").forEach((btn) => {
-          btn.addEventListener("click", () => {
+        document.querySelectorAll("#resStatusDropdown button[data-filter]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
             activeStatusFilter = btn.getAttribute("data-filter") || "all";
             updateFilterStyles();
             applyReservationFilters();
+            if (filtersEl) filtersEl.style.display = "none";
           });
         });
 
@@ -169,14 +180,47 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
             <h4 class="fw-bold m-0" style="font-size:21px; color:#0c1b33;">Reservation List</h4>
             <small class="text-muted">Manage your event reservations and service booking requests</small>
           </div>
-          <input type="text" id="resSearchInput" class="form-control form-control-sm rounded-pill px-3 py-1.5" placeholder="Search Bookings..." style="width:100%; max-width:240px;" />
+          <div class="d-flex align-items-center gap-2" style="width:100%; max-width:290px;">
+            <input type="text" id="resSearchInput" class="form-control form-control-sm rounded-pill px-3 py-1.5 flex-grow-1" placeholder="Search Bookings..." />
+            <div class="position-relative flex-shrink-0">
+              <button
+                type="button"
+                id="resStatusMenuBtn"
+                aria-label="Filter by status"
+                title="Filter by status"
+                class="btn btn-sm btn-light border rounded-circle d-inline-flex align-items-center justify-content-center position-relative"
+                style="width:36px; height:36px; background:#fff; border-color:#e2e8f0; color:#334155;"
+              >
+                <i class="bi bi-three-dots-vertical" style="font-size:15px;"></i>
+                <span id="resStatusActiveDot" style="display:none; position:absolute; top:5px; right:6px; width:7px; height:7px; border-radius:50%; background:#3e56f0;"></span>
+              </button>
+              <div
+                id="resStatusDropdown"
+                class="shadow-lg"
+                style="display:none; position:absolute; right:0; top:42px; min-width:195px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:6px; z-index:1050; box-shadow:0 12px 28px rgba(15,23,42,0.12);"
+              ></div>
+            </div>
+          </div>
         </div>
         <div id="resSourceTabs" class="d-inline-flex align-items-center p-1 rounded-pill mb-3 w-100 w-sm-auto" style="background:#f1f5f9; border:1px solid #e2e8f0; gap:4px; max-width:380px;">
           <button type="button" data-tab="reservations" class="btn btn-sm rounded-pill px-3 py-1.5 fw-semibold flex-fill border-0" style="font-size:12.5px; transition:all 0.15s ease;">Reservations (${sortedReservations.length})</button>
           <button type="button" data-tab="bookings" class="btn btn-sm rounded-pill px-3 py-1.5 fw-semibold flex-fill border-0" style="font-size:12.5px; transition:all 0.15s ease;">Booking Requests (${sortedBookings.length})</button>
         </div>
-        <div id="resStatusFilters" class="d-flex align-items-center gap-2 mb-3 pb-1" style="overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none;"></div>
         <div id="reservationListContainer"></div>`;
+
+      const menuBtn = document.getElementById("resStatusMenuBtn");
+      const dropdownEl = document.getElementById("resStatusDropdown");
+      if (menuBtn && dropdownEl) {
+        menuBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          dropdownEl.style.display = dropdownEl.style.display === "block" ? "none" : "block";
+        });
+        document.addEventListener("click", (e) => {
+          if (!dropdownEl.contains(e.target) && !menuBtn.contains(e.target)) {
+            dropdownEl.style.display = "none";
+          }
+        });
+      }
 
       const updateTabStyles = () => {
         document.querySelectorAll("#resSourceTabs button[data-tab]").forEach((btn) => {

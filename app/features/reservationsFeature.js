@@ -442,7 +442,7 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
               <small class="text-muted" style="font-size:11.5px;">Scan or print for check-in</small>
             </div>
           </div>
-          <button type="button" id="printQrBtn" class="btn btn-sm btn-primary rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5 flex-shrink-0" style="background:#3e56f0; border:none; font-size:12.5px;">
+          <button type="button" id="printQrBtn" class="btn btn-sm btn-primary rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-2 flex-shrink-0" style="background:#3e56f0; border:none; font-size:12.5px;">
             <i class="bi bi-printer"></i>
             <span>Print</span>
           </button>

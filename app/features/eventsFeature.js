@@ -92,7 +92,7 @@ function renderEventListHtml(eventsList) {
                   ${invitedCount > 0 ? `
                     <small class="text-muted fw-medium d-inline-flex align-items-center gap-1" style="white-space:nowrap; font-size:12px;">
                       <i class="fa-solid fa-user-group text-primary"></i>
-                      <span>${invitedCount} Guests</span>
+                      <span>${invitedCount} ${invitedCount === 1 ? "Guest" : "Guests"}</span>
                     </small>
                   ` : `
                     <small class="text-muted fw-medium d-inline-flex align-items-center gap-1" style="white-space:nowrap; font-size:12px;">
@@ -508,24 +508,24 @@ export function initEventsFeature(eventsData = [], path) {
           const controlsHtml = `
             <div id="all-events-controls" class="mb-3">
               <div class="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-2 mb-3">
-                <div class="d-inline-flex p-1 bg-light rounded-pill border w-100 w-md-auto" role="group" id="all-events-tab-group" style="max-width:440px; gap:4px;">
-                  <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn active btn-primary text-white shadow-xs flex-fill border-0" data-tab="all" style="font-size:12px; padding:6px 10px; white-space:nowrap;">
+                <div class="d-flex p-1 bg-light rounded-pill border w-100" role="group" id="all-events-tab-group" style="max-width:440px; gap:4px; overflow:hidden;">
+                  <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn active btn-primary text-white shadow-xs flex-fill border-0" data-tab="all" style="font-size:12px; padding:6px 8px; white-space:nowrap;">
                     All (${allEvents.length})
                   </button>
-                  <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn btn-light text-secondary flex-fill border-0" data-tab="upcoming" style="font-size:12px; padding:6px 10px; white-space:nowrap;">
+                  <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn text-secondary flex-fill border-0" data-tab="upcoming" style="font-size:12px; padding:6px 8px; white-space:nowrap; background:transparent;">
                     Upcoming (${upcomingEvents.length})
                   </button>
                   ${ongoingEvents.length > 0 ? `
-                    <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn btn-light text-secondary flex-fill border-0" data-tab="ongoing" style="font-size:12px; padding:6px 10px; white-space:nowrap;">
+                    <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn text-secondary flex-fill border-0" data-tab="ongoing" style="font-size:12px; padding:6px 8px; white-space:nowrap; background:transparent;">
                       Ongoing (${ongoingEvents.length})
                     </button>
                   ` : ''}
-                  <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn btn-light text-secondary flex-fill border-0" data-tab="past" style="font-size:12px; padding:6px 10px; white-space:nowrap;">
+                  <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn text-secondary flex-fill border-0" data-tab="past" style="font-size:12px; padding:6px 8px; white-space:nowrap; background:transparent;">
                     Past (${pastEvents.length})
                   </button>
                 </div>
-                <div style="width:100%; max-width:280px;">
-                  <div class="input-group input-group-sm rounded-pill overflow-hidden border bg-white" style="border-color:#e2e8f0 !important;">
+                <div class="w-100 flex-md-grow-0" style="max-width:100%;">
+                  <div class="input-group input-group-sm rounded-pill overflow-hidden border bg-white" style="border-color:#e2e8f0 !important; max-width:440px;">
                     <span class="input-group-text bg-white border-0 text-muted ps-3"><i class="bi bi-search"></i></span>
                     <input type="text" id="all-events-search" class="form-control border-0 shadow-none pe-3" placeholder="Search events..." style="font-size:13px;" />
                   </div>

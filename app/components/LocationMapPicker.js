@@ -148,7 +148,20 @@ export default function LocationMapPicker({ address, lat, lng, onSelect }) {
     <div className={styles.wrapper}>
       <div className={styles.searchBox}>
         <i className="fa-solid fa-magnifying-glass" />
-        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search address or select it on the map" />
+        <input
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search address or select it on the map"
+          style={{
+            border: "none",
+            outline: "none",
+            boxShadow: "none",
+            background: "transparent",
+            padding: 0,
+            width: "100%",
+            fontSize: "13.5px",
+          }}
+        />
         {searching && <i className="fa-solid fa-spinner fa-spin" />}
       </div>
       {suggestions.length > 0 && (

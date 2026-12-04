@@ -2414,8 +2414,8 @@ export default function ServicesManager() {
                 {/* Add / Edit Branch Complete Form */}
                 <div
                   id="branch-config-form"
+                  className="p-3 p-sm-4"
                   style={{
-                    padding: "24px",
                     border: editingLocId ? "2px solid #4f46e5" : "1.5px dashed #cbd5e1",
                     borderRadius: "18px",
                     background: "#ffffff",

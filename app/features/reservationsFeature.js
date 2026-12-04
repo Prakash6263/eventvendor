@@ -54,17 +54,19 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
     }
   }
 
-  // ── RESERVATION LIST PAGE (Matches iOS "Booking Request" Screen) ────────────
+  // ── RESERVATION LIST PAGE (Matches iOS Reservation & Booking Request Screens) ──
   if (path === "/reservation-list") {
     const mainCard = document.querySelector(".col-lg-9 .content-card, .user-profile-wrapper .content-card");
     if (mainCard) {
-      const bookingRequestData = (data || []).filter((it) => Boolean(it?.isBookingRequest));
-      if (bookingRequestData.length === 0) {
+      const tableReservations = (data || []).filter((it) => !it?.isBookingRequest);
+      const serviceBookings = (data || []).filter((it) => Boolean(it?.isBookingRequest));
+
+      if (tableReservations.length === 0 && serviceBookings.length === 0) {
         mainCard.innerHTML = `
           <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
             <div>
-              <h4 class="fw-bold m-0" style="font-size:22px; color:#0c1b33;">Booking Request</h4>
-              <small class="text-muted">Manage your event service bookings and customer orders</small>
+              <h4 class="fw-bold m-0" style="font-size:22px; color:#0c1b33;">Reservation List</h4>
+              <small class="text-muted">Manage your event reservations and service booking requests</small>
             </div>
           </div>
           <div class="text-center py-5">
@@ -76,44 +78,72 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
       }
 
       const statusRank = { new_request: 0, confirmed: 1, other: 2, cancelled: 3 };
-      const sortedData = [...bookingRequestData].sort((a, b) => {
-        const ra = statusRank[getBookingStatusGroup(a?.status)] ?? 2;
-        const rb = statusRank[getBookingStatusGroup(b?.status)] ?? 2;
-        if (ra !== rb) return ra - rb;
-        return new Date(b?.createdAt || b?.date || 0) - new Date(a?.createdAt || a?.date || 0);
-      });
+      const sortItems = (list) =>
+        [...list].sort((a, b) => {
+          const ra = statusRank[getBookingStatusGroup(a?.status)] ?? 2;
+          const rb = statusRank[getBookingStatusGroup(b?.status)] ?? 2;
+          if (ra !== rb) return ra - rb;
+          return new Date(b?.createdAt || b?.date || 0) - new Date(a?.createdAt || a?.date || 0);
+        });
 
-      const counts = sortedData.reduce(
-        (acc, it) => {
-          const g = getBookingStatusGroup(it?.status);
-          acc[g] = (acc[g] || 0) + 1;
-          return acc;
-        },
-        { new_request: 0, confirmed: 0, cancelled: 0 }
-      );
+      const sortedReservations = sortItems(tableReservations);
+      const sortedBookings = sortItems(serviceBookings);
 
-      mainCard.innerHTML = `
-        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-          <div>
-            <h4 class="fw-bold m-0" style="font-size:22px; color:#0c1b33;">Booking Request</h4>
-            <small class="text-muted">Manage your event service bookings and customer orders</small>
-          </div>
-          <input type="text" id="resSearchInput" class="form-control form-control-sm rounded-pill px-3 py-1.5" placeholder="Search Bookings..." style="max-width:220px;" />
-        </div>
-        <div id="resStatusFilters" class="d-flex flex-wrap align-items-center gap-2 mb-3">
-          <button type="button" data-filter="all" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#3e56f0; color:#fff; border:1px solid #3e56f0;">All (${sortedData.length})</button>
-          <button type="button" data-filter="new_request" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#fffbeb; color:#b45309; border:1px solid #fde68a;">New Request (${counts.new_request})</button>
-          <button type="button" data-filter="confirmed" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0;">Confirmed You (${counts.confirmed})</button>
-          <button type="button" data-filter="cancelled" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#fef2f2; color:#dc2626; border:1px solid #fecaca;">Cancelled (${counts.cancelled})</button>
-        </div>
-        <div id="reservationListContainer">
-          ${sortedData.map((item, idx) => buildBookingRequestCardHtml(item, idx, allEvents)).join("")}
-        </div>`;
-
+      let activeTab = sortedReservations.length > 0 ? "reservations" : "bookings";
       let activeStatusFilter = "all";
+
+      const renderTabContent = () => {
+        const currentList = activeTab === "reservations" ? sortedReservations : sortedBookings;
+        const counts = currentList.reduce(
+          (acc, it) => {
+            const g = getBookingStatusGroup(it?.status);
+            acc[g] = (acc[g] || 0) + 1;
+            return acc;
+          },
+          { new_request: 0, confirmed: 0, cancelled: 0 }
+        );
+
+        const filtersEl = document.getElementById("resStatusFilters");
+        if (filtersEl) {
+          filtersEl.innerHTML = `
+            <button type="button" data-filter="all" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#3e56f0; color:#fff; border:1px solid #3e56f0;">All (${currentList.length})</button>
+            <button type="button" data-filter="new_request" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#fffbeb; color:#b45309; border:1px solid #fde68a;">New Request (${counts.new_request})</button>
+            <button type="button" data-filter="confirmed" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0;">Confirmed You (${counts.confirmed})</button>
+            <button type="button" data-filter="cancelled" class="btn btn-sm rounded-pill px-3 py-1 fw-semibold" style="font-size:12.5px; background:#fef2f2; color:#dc2626; border:1px solid #fecaca;">Cancelled (${counts.cancelled})</button>
+          `;
+        }
+
+        const listEl = document.getElementById("reservationListContainer");
+        if (listEl) {
+          listEl.innerHTML =
+            currentList.length === 0
+              ? `<div class="text-center py-5 text-muted">No items found in this category.</div>`
+              : currentList.map((item, idx) => buildBookingRequestCardHtml(item, idx, allEvents)).join("");
+        }
+
+        document.querySelectorAll("#resStatusFilters button[data-filter]").forEach((btn) => {
+          const isSel = (btn.getAttribute("data-filter") || "all") === activeStatusFilter;
+          btn.style.outline = isSel ? "2px solid #3e56f0" : "none";
+          btn.style.outlineOffset = isSel ? "1px" : "0";
+          btn.style.opacity = isSel ? "1" : "0.75";
+          btn.addEventListener("click", () => {
+            activeStatusFilter = btn.getAttribute("data-filter") || "all";
+            document.querySelectorAll("#resStatusFilters button[data-filter]").forEach((b) => {
+              const s = (b.getAttribute("data-filter") || "all") === activeStatusFilter;
+              b.style.outline = s ? "2px solid #3e56f0" : "none";
+              b.style.outlineOffset = s ? "1px" : "0";
+              b.style.opacity = s ? "1" : "0.75";
+            });
+            applyReservationFilters();
+          });
+        });
+
+        applyReservationFilters();
+      };
+
       const applyReservationFilters = () => {
         const q = (document.getElementById("resSearchInput")?.value || "").toLowerCase().trim();
-        document.querySelectorAll("#reservationListContainer > div").forEach((el) => {
+        document.querySelectorAll("#reservationListContainer > div[data-status-group]").forEach((el) => {
           const matchesText = !q || el.textContent.toLowerCase().includes(q);
           const matchesStatus =
             activeStatusFilter === "all" || el.getAttribute("data-status-group") === activeStatusFilter;
@@ -121,21 +151,44 @@ export function initReservationsFeature({ data = [], allEvents = [], path, route
         });
       };
 
+      mainCard.innerHTML = `
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <div>
+            <h4 class="fw-bold m-0" style="font-size:22px; color:#0c1b33;">Reservation List</h4>
+            <small class="text-muted">Manage your event reservations and service booking requests</small>
+          </div>
+          <input type="text" id="resSearchInput" class="form-control form-control-sm rounded-pill px-3 py-1.5" placeholder="Search Bookings..." style="max-width:220px;" />
+        </div>
+        <div id="resSourceTabs" class="d-flex flex-wrap align-items-center gap-2 mb-3 pb-2 border-bottom">
+          <button type="button" data-tab="reservations" class="btn btn-sm rounded-pill px-3 py-1.5 fw-semibold" style="font-size:13px;">Reservations (${sortedReservations.length})</button>
+          <button type="button" data-tab="bookings" class="btn btn-sm rounded-pill px-3 py-1.5 fw-semibold" style="font-size:13px;">Booking Requests (${sortedBookings.length})</button>
+        </div>
+        <div id="resStatusFilters" class="d-flex flex-wrap align-items-center gap-2 mb-3"></div>
+        <div id="reservationListContainer"></div>`;
+
+      const updateTabStyles = () => {
+        document.querySelectorAll("#resSourceTabs button[data-tab]").forEach((btn) => {
+          const isSel = btn.getAttribute("data-tab") === activeTab;
+          btn.style.background = isSel ? "#171925" : "#f8f9fc";
+          btn.style.color = isSel ? "#fff" : "#4b5563";
+          btn.style.border = isSel ? "1px solid #171925" : "1px solid #e2e8f0";
+        });
+      };
+
+      document.querySelectorAll("#resSourceTabs button[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.getAttribute("data-tab") || "reservations";
+          activeStatusFilter = "all";
+          updateTabStyles();
+          renderTabContent();
+        });
+      });
+
       const searchEl = document.getElementById("resSearchInput");
       if (searchEl) searchEl.addEventListener("input", applyReservationFilters);
 
-      document.querySelectorAll("#resStatusFilters button[data-filter]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeStatusFilter = btn.getAttribute("data-filter") || "all";
-          document.querySelectorAll("#resStatusFilters button[data-filter]").forEach((b) => {
-            const isSel = b.getAttribute("data-filter") === activeStatusFilter;
-            b.style.outline = isSel ? "2px solid #3e56f0" : "none";
-            b.style.outlineOffset = isSel ? "1px" : "0";
-            b.style.opacity = isSel ? "1" : "0.75";
-          });
-          applyReservationFilters();
-        });
-      });
+      updateTabStyles();
+      renderTabContent();
     }
   }
 

@@ -57,37 +57,50 @@ function renderEventListHtml(eventsList) {
       return `
         <div class="col-12 mb-3">
           <a href="/vendor-event-details?id=${eventId}" class="text-decoration-none" style="display:block;">
-            <div class="modern-card d-flex align-items-center gap-3 p-3">
-              <div class="card-image-wrap flex-shrink-0" style="width:72px; height:72px; border-radius:14px; position:relative; overflow:hidden; background:#f1f5f9; border:1px solid #e2e8f0;">
-                <img src="${eventImg}" alt="${event.eventTitle || 'Event'}" style="width:100%; height:100%; object-fit:cover;" onError="this.onerror=null;this.src='${fallbackImg}';" onLoad="if(this.naturalWidth && this.naturalWidth<=160 && this.naturalHeight<=120){this.src='${fallbackImg}';}" />
-              </div>
-              <div class="flex-grow-1 overflow-hidden">
-                <div class="d-flex align-items-center justify-content-between mb-1 gap-2">
-                  <h6 class="fw-bold mb-0 text-dark text-truncate" style="font-size:15px; letter-spacing:-0.2px; font-family:'Poppins', sans-serif;">${event.eventTitle || 'Untitled Event'}</h6>
-                  ${shortDate ? `
-                    <span class="badge ${cond.type === 'upcoming' ? 'badge-soft-primary' : 'badge-soft-neutral'} flex-shrink-0 px-2.5 py-1 rounded-pill fw-semibold" style="font-size:11.5px;">
-                      <i class="fa-regular fa-calendar-days me-1 ${cond.type === 'upcoming' ? 'text-primary' : 'text-muted'}"></i>${shortDate}
-                    </span>` : ""}
+            <div class="modern-card p-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="card-image-wrap flex-shrink-0" style="width:64px; height:64px; border-radius:14px; position:relative; overflow:hidden; background:#f1f5f9; border:1px solid #e2e8f0;">
+                  <img src="${eventImg}" alt="${event.eventTitle || 'Event'}" style="width:100%; height:100%; object-fit:cover;" onError="this.onerror=null;this.src='${fallbackImg}';" onLoad="if(this.naturalWidth && this.naturalWidth<=160 && this.naturalHeight<=120){this.src='${fallbackImg}';}" />
                 </div>
-                <p class="text-muted small mb-2 text-truncate" title="${locationAddress}" style="font-size:12.5px;">
-                  <i class="fa-solid fa-location-dot me-1.5 text-danger"></i>${locationAddress}
-                </p>
-                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
-                  ${statusBadgeHtml}
-                  <div class="d-flex align-items-center gap-3">
-                    ${event.eventStartTime ? `
-                      <small class="text-muted fw-medium"><i class="fa-regular fa-clock me-1 text-primary"></i>${event.eventStartTime}${event.eventEndTime ? ` - ${event.eventEndTime}` : ''}</small>
-                    ` : ''}
-                    ${invitedCount > 0 ? `
-                      <small class="text-muted fw-medium"><i class="fa-solid fa-user-group me-1 text-primary"></i>${invitedCount} Guest(s)</small>
-                    ` : `
-                      <small class="text-muted fw-medium"><i class="fa-regular fa-user me-1 text-primary"></i>${userName}</small>
-                    `}
+                <div class="flex-grow-1 overflow-hidden">
+                  <div class="d-flex align-items-center justify-content-between mb-1 gap-2">
+                    <h6 class="fw-bold mb-0 text-dark text-truncate" style="font-size:15px; letter-spacing:-0.2px; font-family:'Poppins', sans-serif;">${event.eventTitle || 'Untitled Event'}</h6>
+                    ${shortDate ? `
+                      <span class="badge ${cond.type === 'upcoming' ? 'badge-soft-primary' : 'badge-soft-neutral'} flex-shrink-0 px-2.5 py-1 rounded-pill fw-semibold d-inline-flex align-items-center gap-1" style="font-size:11px; white-space:nowrap;">
+                        <i class="fa-regular fa-calendar-days ${cond.type === 'upcoming' ? 'text-primary' : 'text-muted'}"></i>
+                        <span>${shortDate}</span>
+                      </span>` : ""}
                   </div>
+                  <p class="text-muted small mb-0 text-truncate d-flex align-items-center gap-1" title="${locationAddress}" style="font-size:12.5px;">
+                    <i class="fa-solid fa-location-dot text-danger flex-shrink-0"></i>
+                    <span class="text-truncate">${locationAddress}</span>
+                  </p>
+                </div>
+                <div class="flex-shrink-0 ms-1 d-none d-sm-flex align-items-center justify-content-center" style="width:34px; height:34px; border-radius:50%; background:#f8fafc; border:1px solid #edf2f7; color:#64748b; transition:all 0.2s ease;">
+                  <i class="fa-solid fa-chevron-right" style="font-size:12px;"></i>
                 </div>
               </div>
-              <div class="flex-shrink-0 ms-1 d-flex align-items-center justify-content-center" style="width:34px; height:34px; border-radius:50%; background:#f8fafc; border:1px solid #edf2f7; color:#64748b; transition:all 0.2s ease;">
-                <i class="fa-solid fa-chevron-right" style="font-size:12px;"></i>
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-2 pt-2 border-top" style="border-color:#f1f5f9 !important;">
+                ${statusBadgeHtml}
+                <div class="d-flex align-items-center flex-wrap gap-3">
+                  ${event.eventStartTime ? `
+                    <small class="text-muted fw-medium d-inline-flex align-items-center gap-1" style="white-space:nowrap; font-size:12px;">
+                      <i class="fa-regular fa-clock text-primary"></i>
+                      <span dir="ltr">${event.eventStartTime}${event.eventEndTime ? ` - ${event.eventEndTime}` : ''}</span>
+                    </small>
+                  ` : ''}
+                  ${invitedCount > 0 ? `
+                    <small class="text-muted fw-medium d-inline-flex align-items-center gap-1" style="white-space:nowrap; font-size:12px;">
+                      <i class="fa-solid fa-user-group text-primary"></i>
+                      <span>${invitedCount} Guests</span>
+                    </small>
+                  ` : `
+                    <small class="text-muted fw-medium d-inline-flex align-items-center gap-1" style="white-space:nowrap; font-size:12px;">
+                      <i class="fa-regular fa-user text-primary"></i>
+                      <span>${userName}</span>
+                    </small>
+                  `}
+                </div>
               </div>
             </div>
           </a>
@@ -493,28 +506,28 @@ export function initEventsFeature(eventsData = [], path) {
           if (existingControls) existingControls.remove();
 
           const controlsHtml = `
-            <div id="all-events-controls" class="mb-4">
-              <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
-                <div class="btn-group btn-group-sm p-1 bg-light rounded-pill border" role="group" id="all-events-tab-group">
-                  <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn active btn-primary text-white shadow-xs" data-tab="all" style="font-size:12.5px; padding:4px 14px;">
-                    All Events (${allEvents.length})
+            <div id="all-events-controls" class="mb-3">
+              <div class="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-2 mb-3">
+                <div class="d-inline-flex p-1 bg-light rounded-pill border w-100 w-md-auto" role="group" id="all-events-tab-group" style="max-width:440px; gap:4px;">
+                  <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn active btn-primary text-white shadow-xs flex-fill border-0" data-tab="all" style="font-size:12px; padding:6px 10px; white-space:nowrap;">
+                    All (${allEvents.length})
                   </button>
-                  <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn btn-light text-secondary" data-tab="upcoming" style="font-size:12.5px; padding:4px 14px;">
+                  <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn btn-light text-secondary flex-fill border-0" data-tab="upcoming" style="font-size:12px; padding:6px 10px; white-space:nowrap;">
                     Upcoming (${upcomingEvents.length})
                   </button>
                   ${ongoingEvents.length > 0 ? `
-                    <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn btn-light text-secondary" data-tab="ongoing" style="font-size:12.5px; padding:4px 14px;">
+                    <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn btn-light text-secondary flex-fill border-0" data-tab="ongoing" style="font-size:12px; padding:6px 10px; white-space:nowrap;">
                       Ongoing (${ongoingEvents.length})
                     </button>
                   ` : ''}
-                  <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn btn-light text-secondary" data-tab="past" style="font-size:12.5px; padding:4px 14px;">
+                  <button type="button" class="btn btn-sm rounded-pill fw-semibold all-event-filter-btn btn-light text-secondary flex-fill border-0" data-tab="past" style="font-size:12px; padding:6px 10px; white-space:nowrap;">
                     Past (${pastEvents.length})
                   </button>
                 </div>
-                <div style="min-width: 260px; max-width: 340px;" class="flex-grow-1 flex-sm-grow-0">
-                  <div class="input-group input-group-sm">
-                    <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
-                    <input type="text" id="all-events-search" class="form-control border-start-0" placeholder="Search events..." />
+                <div style="width:100%; max-width:280px;">
+                  <div class="input-group input-group-sm rounded-pill overflow-hidden border bg-white" style="border-color:#e2e8f0 !important;">
+                    <span class="input-group-text bg-white border-0 text-muted ps-3"><i class="bi bi-search"></i></span>
+                    <input type="text" id="all-events-search" class="form-control border-0 shadow-none pe-3" placeholder="Search events..." style="font-size:13px;" />
                   </div>
                 </div>
               </div>

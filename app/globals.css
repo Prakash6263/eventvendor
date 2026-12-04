@@ -991,6 +991,14 @@ textarea,
   body {
     padding-bottom: 72px;
   }
+  .wrapper {
+    padding-top: 0 !important;
+  }
+  .event-dt-block,
+  .user-profile-wrapper {
+    padding-top: 76px !important;
+    padding-bottom: 24px !important;
+  }
   .event-dt-block .col-lg-3,
   .user-profile-wrapper .col-lg-3,
   .vendor-sidebar-desktop-only {

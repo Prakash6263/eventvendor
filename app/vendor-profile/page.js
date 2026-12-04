@@ -228,14 +228,14 @@ export default function VendorProfilePage() {
                               Gender
                             </label>
                             <select
-                              className="form-control h_50"
+                              className="form-select h_50"
                               value={form.gender}
                               onChange={(e) => setForm((p) => ({ ...p, gender: e.target.value }))}
                             >
                               <option value="">Select Gender</option>
-                              <option value="FEMALE">FEMALE</option>
-                              <option value="MALE">MALE</option>
-                              <option value="OTHER">OTHER</option>
+                              <option value="FEMALE">Female</option>
+                              <option value="MALE">Male</option>
+                              <option value="OTHER">Other</option>
                             </select>
                           </div>
 

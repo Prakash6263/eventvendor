@@ -1017,5 +1017,10 @@ textarea,
     padding: 16px 14px 80px 14px !important;
     overflow: visible !important;
   }
+  .header,
+  .header .navbar.fixed-top,
+  .header .offcanvas {
+    z-index: 1060 !important;
+  }
 }
 

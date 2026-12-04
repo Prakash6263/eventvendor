@@ -194,7 +194,7 @@ export default function Header() {
                   </li>
                 </ul>
               </div>
-              <div className="offcanvas-footer border-top p-3 d-lg-none" style={{ paddingBottom: "82px" }}>
+              <div className="offcanvas-footer border-top p-3 d-lg-none">
                 {isLoggedIn && (
                   <button
                     type="button"

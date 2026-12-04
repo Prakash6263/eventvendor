@@ -1809,12 +1809,19 @@ export default function ServicesManager() {
       {viewMode === "setup" && (
         <div className={styles.flowCard}>
           {/* Top Bar with Back Button */}
-          <div style={{ padding: "18px 24px", borderBottom: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <button className={styles.secondaryBtn} onClick={() => setViewMode(merchantServices.length > 0 ? "list" : "select")}>
-              <FaArrowLeft size={13} />
+          <div
+            className="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2"
+            style={{ padding: "14px 18px", borderBottom: "1px solid #e2e8f0" }}
+          >
+            <button
+              className={styles.secondaryBtn}
+              style={{ whiteSpace: "nowrap", padding: "8px 14px", fontSize: "13px", display: "inline-flex", alignItems: "center", gap: "8px" }}
+              onClick={() => setViewMode(merchantServices.length > 0 ? "list" : "select")}
+            >
+              <FaArrowLeft size={12} />
               <span>Back to Services</span>
             </button>
-            <span style={{ fontSize: "14px", fontWeight: "700", color: "#4f46e5" }}>
+            <span style={{ fontSize: "13.5px", fontWeight: "700", color: "#4f46e5" }}>
               {form.serviceName || "Business"} Setup Wizard • Step {activeStep + 1} of {STEPS.length}
             </span>
           </div>

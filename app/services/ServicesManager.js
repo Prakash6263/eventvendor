@@ -3103,14 +3103,17 @@ export default function ServicesManager() {
                   <p>Check your complete restaurant service configuration before publishing.</p>
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "16px", padding: "20px", background: "#f8fafc", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+                <div
+                  className={styles.formGrid}
+                  style={{ padding: "16px", background: "#f8fafc", borderRadius: "16px", border: "1px solid #e2e8f0", marginBottom: 0 }}
+                >
                   <div>
                     <span style={{ fontSize: "12px", color: "#64748b", textTransform: "uppercase", fontWeight: "600" }}>Service / Business Name</span>
                     <strong style={{ display: "block", fontSize: "16px", color: "#0f172a" }}>{form.serviceName}</strong>
                   </div>
                   <div>
                     <span style={{ fontSize: "12px", color: "#64748b", textTransform: "uppercase", fontWeight: "600" }}>Specialty / Cuisine</span>
-                    <strong style={{ display: "block", fontSize: "16px", color: "#0f172a" }}>{form.cuisineName || "Not set"}</strong>
+                    <strong style={{ display: "block", fontSize: "15px", color: "#0f172a", wordBreak: "break-word" }}>{form.cuisineName || "Not set"}</strong>
                   </div>
                   <div>
                     <span style={{ fontSize: "12px", color: "#64748b", textTransform: "uppercase", fontWeight: "600" }}>Phone Number</span>

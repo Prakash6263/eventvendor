@@ -996,8 +996,12 @@ textarea,
   }
   .event-dt-block,
   .user-profile-wrapper {
-    padding-top: 76px !important;
+    padding-top: 72px !important;
     padding-bottom: 24px !important;
+  }
+  .event-dt-block .user-profile-wrapper {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
   }
   .event-dt-block .col-lg-3,
   .user-profile-wrapper .col-lg-3,

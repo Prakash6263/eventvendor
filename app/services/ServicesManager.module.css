@@ -782,3 +782,32 @@
   color: #4338ca;
 }
 
+@media (max-width: 768px) {
+  .flowContent {
+    padding: 18px 16px;
+  }
+  .formGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .flowNavbar {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .flowFooter {
+    padding: 14px 16px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .flowFooter .primaryBtn,
+  .flowFooter .secondaryBtn {
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .sectionHeader h3 {
+    font-size: 18px;
+  }
+}
+

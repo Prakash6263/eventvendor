@@ -281,9 +281,28 @@
     display: none;
   }
   .serviceListRow {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
     padding: 16px;
+  }
+  .serviceListRow > :nth-child(1) {
+    grid-column: 1 / -1;
+  }
+  .serviceListRow > :nth-child(2) {
+    justify-self: start;
+  }
+  .serviceListRow > :nth-child(3) {
+    justify-self: end;
+  }
+  .serviceListRow > :nth-child(4) {
+    grid-column: 1 / -1;
+    justify-content: stretch !important;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+  }
+  .serviceListRow > :nth-child(4) .manageBtn {
+    flex: 1;
+    justify-content: center;
   }
   .serviceActionsCol {
     justify-content: flex-start;

@@ -13,7 +13,6 @@ export default function VendorSidebar() {
   const { t } = useLanguage();
   const [profile, setProfile] = useState(null);
   const [imageError, setImageError] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pendingCount, setPendingCount] = useState(0);
 
   useEffect(() => {
@@ -142,72 +141,15 @@ export default function VendorSidebar() {
 
   return (
     <div
+      className="d-none d-lg-block"
       style={{
         background: "#ffffff",
         borderRadius: "16px",
-        padding: "16px",
+        padding: "20px 16px",
         border: "1px solid #e8ecf4",
         boxShadow: "0 4px 20px -2px rgba(15, 23, 42, 0.05)",
       }}
     >
-      {/* Mobile Compact Toggle Bar */}
-      <div className="d-flex d-lg-none align-items-center justify-content-between gap-2">
-        <div className="d-flex align-items-center gap-2 overflow-hidden">
-          {hasValidImage ? (
-            <img
-              src={rawImage}
-              alt={vendorName}
-              onError={() => setImageError(true)}
-              style={{
-                width: "36px",
-                height: "36px",
-                objectFit: "cover",
-                borderRadius: "50%",
-                border: "2px solid #e0e7ff",
-                flexShrink: 0,
-              }}
-            />
-          ) : (
-            <div
-              style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "50%",
-                background: "linear-gradient(135deg, #4f46e5 0%, #2563eb 50%, #38bdf8 100%)",
-                display: "grid",
-                placeItems: "center",
-                color: "#ffffff",
-                fontWeight: "700",
-                fontSize: "14px",
-                flexShrink: 0,
-              }}
-            >
-              {vendorName.charAt(0).toUpperCase()}
-            </div>
-          )}
-          <div className="overflow-hidden">
-            <div className="fw-bold text-dark text-truncate" style={{ fontSize: "14px" }}>
-              {vendorName}
-            </div>
-            <div className="text-success fw-semibold" style={{ fontSize: "11px" }}>
-              <i className="fa-solid fa-circle-check me-1" />
-              Verified Merchant
-            </div>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          className="btn btn-sm btn-light border rounded-pill px-3 py-1 fw-semibold flex-shrink-0"
-          style={{ fontSize: "12.5px", color: "#1e293b" }}
-        >
-          <i className={`fa-solid ${mobileMenuOpen ? "fa-chevron-up" : "fa-bars"} me-1`} />
-          {mobileMenuOpen ? "Close" : "Menu"}
-        </button>
-      </div>
-
-      {/* Collapsible Content on Mobile, Always Visible on Desktop */}
-      <div className={mobileMenuOpen ? "d-block mt-3 pt-3 border-top" : "d-none d-lg-block"}>
       {/* Profile Header Block */}
       <div
         style={{
@@ -473,7 +415,6 @@ export default function VendorSidebar() {
           </button>
         </li>
       </ul>
-      </div>
     </div>
   );
 }

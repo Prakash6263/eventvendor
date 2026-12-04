@@ -135,6 +135,56 @@ export default function Header() {
                     </Link>
                   </li>
                   <li className="nav-item d-lg-none mt-2 pt-2 border-top">
+                    <Link
+                      className={`nav-link ${isActive("/vendor-profile") ? "active" : ""}`}
+                      href="/vendor-profile"
+                      onClick={() => setOffcanvasOpen(false)}
+                    >
+                      <i className="fa-solid fa-user me-2 text-primary"></i>
+                      {t("side.profile")}
+                    </Link>
+                  </li>
+                  <li className="nav-item d-lg-none">
+                    <Link
+                      className={`nav-link ${isActive("/services") ? "active" : ""}`}
+                      href="/services"
+                      onClick={() => setOffcanvasOpen(false)}
+                    >
+                      <i className="fa-solid fa-briefcase me-2 text-primary"></i>
+                      {t("side.services")}
+                    </Link>
+                  </li>
+                  <li className="nav-item d-lg-none">
+                    <Link
+                      className={`nav-link ${isActive("/notifications") ? "active" : ""}`}
+                      href="/notifications"
+                      onClick={() => setOffcanvasOpen(false)}
+                    >
+                      <i className="fa-solid fa-bell me-2 text-primary"></i>
+                      {t("side.notifications")}
+                    </Link>
+                  </li>
+                  <li className="nav-item d-lg-none">
+                    <Link
+                      className={`nav-link ${isActive("/reviews") ? "active" : ""}`}
+                      href="/reviews"
+                      onClick={() => setOffcanvasOpen(false)}
+                    >
+                      <i className="fa-solid fa-star me-2 text-warning"></i>
+                      {t("reviews.title", "Customer Reviews & Ratings")}
+                    </Link>
+                  </li>
+                  <li className="nav-item d-lg-none">
+                    <Link
+                      className={`nav-link ${isActive("/change-password") ? "active" : ""}`}
+                      href="/change-password"
+                      onClick={() => setOffcanvasOpen(false)}
+                    >
+                      <i className="fa-solid fa-key me-2 text-primary"></i>
+                      {t("side.changePassword")}
+                    </Link>
+                  </li>
+                  <li className="nav-item d-lg-none mt-2 pt-2 border-top">
                     <button
                       type="button"
                       onClick={() => {
